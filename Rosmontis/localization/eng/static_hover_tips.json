@@ -1,0 +1,9 @@
+{
+    "ROSMONTIS-SKIN.title": "Select Skin",
+    "ROSMONTIS-SKIN.name.0": "Default",
+    "ROSMONTIS-SKIN.name.1": "Embrace the New Life",
+    "ROSMONTIS-SKIN.name.2": "Light Dream",
+
+    "ROSMONTIS-ORDER-FRONT.title": "Choose {Amount} card(s) to move to the front",
+    "ROSMONTIS-ORDER-BACK.title": "Choose {Amount} card(s) to move to the back"
+}

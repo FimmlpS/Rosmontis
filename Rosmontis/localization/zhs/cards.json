@@ -1,0 +1,44 @@
+{
+	"ROSMONTIS-STRIKE.title":"打击",
+	"ROSMONTIS-STRIKE.description":"造成{Damage:diff()}点伤害。",
+
+	"ROSMONTIS-DEFEND.title":"防御",
+	"ROSMONTIS-DEFEND.description":"获得{Block:diff()}点[gold]格挡[/gold]。",
+
+	"ROSMONTIS-FULFILL.title":"履行",
+	"ROSMONTIS-FULFILL.description":"造成{Damage:diff()}点伤害。\n如果[gold]约定[/gold]在手牌中，再造成一次伤害。",
+
+	"BASIC-COMMON":"",
+
+	"ROSMONTIS-TODO.title":"",
+	"ROSMONTIS-TODO.description":"",
+
+	"ROSMONTIS-OVERREACTION.title":"履行",
+	"ROSMONTIS-OVERREACTION.description":"造成{Damage:diff()}点伤害。\n在你的手牌最左侧生成一张[gold]晕眩[/gold]。",
+
+	"ROSMONTIS-SCREEN_OUT.title":"筛除",
+	"ROSMONTIS-SCREEN_OUT.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n[gold]消耗[/gold]你最左侧的手牌，如果是[gold]约定[/gold]则使其返回原位。",
+
+	"ROSMONTIS-NEW_STORY.title":"新的故事",
+	"ROSMONTIS-NEW_STORY.description":"抽{Cards:diff()}张牌。\n前置{Select:diff()}张手牌。",
+
+	"ROSMONTIS-THROW_STRIKE.title":"投掷打击",
+	"ROSMONTIS-THROW_STRIKE.description":"造成{Damage:diff()}点伤害。\n将一张[gold]余震[/gold]加入手牌。",
+
+	"COMMON-UNCOMMON":"",
+
+	"ROSMONTIS-RECLAIM.title":"重拾",
+	"ROSMONTIS-RECLAIM.description":"无论何处，将[gold]约定[/gold]放入你的手牌。{IfUpgraded:show:\n前置{Select:diff()}张手牌。|}",
+
+	"UNCOMMON-RARE":"",
+
+	"RARE-ANCIENT":"",
+
+	"ANCIENT-SPECIAL":"",
+
+	"ROSMONTIS-CONVENTION.title":"约定",
+	"ROSMONTIS-CONVENTION.description":"这张牌进入你的[gold]手牌[/gold]时，抽{Cards:diff()}张牌。",
+
+	"ROSMONTIS-AFTERSHOCK.title":"余震",
+	"ROSMONTIS-AFTERSHOCK.description":"造成{Damage:diff()}点伤害。\n当你打出[gold]攻击牌[/gold]后，此牌伤害置为其总伤害量的{IfUpgraded:show:75％|50％}。"
+}

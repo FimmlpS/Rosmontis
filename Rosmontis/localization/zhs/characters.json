@@ -1,0 +1,18 @@
+{
+  "ROSMONTIS-ROSMONTIS.aromaPrinciple": "[sine][blue]todo[/blue][/sine]",
+  "ROSMONTIS-ROSMONTIS.banter.alive.endTurnPing": "……",
+  "ROSMONTIS-ROSMONTIS.banter.dead.endTurnPing": "……",
+  "ROSMONTIS-ROSMONTIS.cardsModifierDescription": "迷迭香的卡牌现在会出现在奖励和商店中。",
+  "ROSMONTIS-ROSMONTIS.cardsModifierTitle": "迷迭香卡牌",
+  "ROSMONTIS-ROSMONTIS.description": "以思绪为墙，守护身后的一切。",
+  "ROSMONTIS-ROSMONTIS.eventDeathPrevention": "……",
+  "ROSMONTIS-ROSMONTIS.goldMonologue": "[sine]金币，身外之物[/sine]",
+  "ROSMONTIS-ROSMONTIS.possessiveAdjective": "她的",
+  "ROSMONTIS-ROSMONTIS.pronounObject": "她",
+  "ROSMONTIS-ROSMONTIS.pronounPossessive": "她的",
+  "ROSMONTIS-ROSMONTIS.pronounSubject": "她",
+  "ROSMONTIS-ROSMONTIS.shortTitle": "迷迭香",
+  "ROSMONTIS-ROSMONTIS.title": "迷迭香",
+  "ROSMONTIS-ROSMONTIS.titleObject": "迷迭香",
+  "ROSMONTIS-ROSMONTIS.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。"
+}

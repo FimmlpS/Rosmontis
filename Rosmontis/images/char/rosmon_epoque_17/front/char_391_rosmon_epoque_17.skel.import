@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dphw47irmtkt7"
+path="res://.godot/imported/char_391_rosmon_epoque_17.skel-55d3ce4418ed8a302dcb6fb5c1026bcb.spskel"
+
+[deps]
+
+source_file="res://Rosmontis/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.skel"
+dest_files=["res://.godot/imported/char_391_rosmon_epoque_17.skel-55d3ce4418ed8a302dcb6fb5c1026bcb.spskel"]
+
+[params]
+

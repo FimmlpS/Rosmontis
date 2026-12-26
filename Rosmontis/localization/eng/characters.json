@@ -1,0 +1,18 @@
+{
+  "ROSMONTIS-ROSMONTIS.aromaPrinciple": "[sine][blue]todo[/blue][/sine]",
+  "ROSMONTIS-ROSMONTIS.banter.alive.endTurnPing": "……",
+  "ROSMONTIS-ROSMONTIS.banter.dead.endTurnPing": "……",
+  "ROSMONTIS-ROSMONTIS.cardsModifierDescription": "Rosmontis's cards can now appear in card rewards and shops.",
+  "ROSMONTIS-ROSMONTIS.cardsModifierTitle": "Rosmontis Cards",
+  "ROSMONTIS-ROSMONTIS.description": "Raise a wall of thought to guard everything behind her.",
+  "ROSMONTIS-ROSMONTIS.eventDeathPrevention": "……",
+  "ROSMONTIS-ROSMONTIS.goldMonologue": "[sine]Gold is but a worldly possession.[/sine]",
+  "ROSMONTIS-ROSMONTIS.possessiveAdjective": "her",
+  "ROSMONTIS-ROSMONTIS.pronounObject": "her",
+  "ROSMONTIS-ROSMONTIS.pronounPossessive": "hers",
+  "ROSMONTIS-ROSMONTIS.pronounSubject": "she",
+  "ROSMONTIS-ROSMONTIS.shortTitle": "Rosmontis",
+  "ROSMONTIS-ROSMONTIS.title": "Rosmontis",
+  "ROSMONTIS-ROSMONTIS.titleObject": "Rosmontis",
+  "ROSMONTIS-ROSMONTIS.unlockText": "Play a game with [pink]{Prerequisite}[/pink] to unlock this character."
+}

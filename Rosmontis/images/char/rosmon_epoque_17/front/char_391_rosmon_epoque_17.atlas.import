@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bjnqnl67agmv6"
+path="res://.godot/imported/char_391_rosmon_epoque_17.atlas-4f3ddc3cdfa2593285187f3a31e32f76.spatlas"
+
+[deps]
+
+source_file="res://Rosmontis/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.atlas"
+dest_files=["res://.godot/imported/char_391_rosmon_epoque_17.atlas-4f3ddc3cdfa2593285187f3a31e32f76.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

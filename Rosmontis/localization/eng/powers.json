@@ -1,0 +1,21 @@
+{
+    "ROSMONTIS-TODO.title": "",
+    "ROSMONTIS-TODO.description": "",
+    "ROSMONTIS-TODO.smartDescription": "",
+    "ROSMONTIS-DISCRETE_POWER.title": "Discrete",
+    "ROSMONTIS-DISCRETE_POWER.description": "Each stack of Discrete increases attack damage this creature takes by 1%.\nImmediately gain 1 random Vector (once only).",
+    "ROSMONTIS-THOUGHT_TURBULENCE_POWER.title": "Thought Turbulence",
+    "ROSMONTIS-THOUGHT_TURBULENCE_POWER.description": "Whenever this creature deals or receives an attack, gain 1 stack of Discrete. Every 9 triggers, add an Aftershock+ to the source's hand.",
+    "ROSMONTIS-INORGANIC_POWER.title": "Inorganic",
+    "ROSMONTIS-INORGANIC_POWER.description": "Every 3 attacks this creature deals or receives, the next attack damage it takes is increased by 25%. Every 3 triggers, gain 1 Vulnerable.",
+    "ROSMONTIS-WITCHCRAFT_NIGHT_POWER.title": "Witchcraft Night",
+    "ROSMONTIS-WITCHCRAFT_NIGHT_POWER.description": "Every 3 attacks this creature deals or receives, lose 2 Strength this turn. Every 3 triggers, lose 2 Strength.",
+    "ROSMONTIS-MIMICRY_POWER.title": "Mimicry",
+    "ROSMONTIS-MIMICRY_POWER.description": "Every 9 attacks this creature deals or receives, gain 2 Weak. Each trigger makes Weak reduce this creature's attack damage by an additional 5%.",
+    "ROSMONTIS-INORGANIC_MARK_POWER.title": "Inorganic Fracture",
+    "ROSMONTIS-INORGANIC_MARK_POWER.description": "The next attack damage taken is increased by 25%.",
+    "ROSMONTIS-INORGANIC_MARK_POWER.smartDescription": "The next attack damage taken is increased by {Amount}*25%.",
+    "ROSMONTIS-WEAK_RESONANCE_POWER.title": "Weak Resonance",
+    "ROSMONTIS-WEAK_RESONANCE_POWER.description": "Weak additionally reduces this creature's attack damage by 5%.",
+    "ROSMONTIS-WEAK_RESONANCE_POWER.smartDescription": "Weak additionally reduces this creature's attack damage by {Amount}*5%."
+}

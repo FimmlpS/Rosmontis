@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://c7p5s86cqc4a4"
+path="res://.godot/imported/char_391_rosmon_sale_16.atlas-83b481967aa6971f8547b6354ab9c5e9.spatlas"
+
+[deps]
+
+source_file="res://Rosmontis/images/char/rosmon_sale_16/front/char_391_rosmon_sale_16.atlas"
+dest_files=["res://.godot/imported/char_391_rosmon_sale_16.atlas-83b481967aa6971f8547b6354ab9c5e9.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

@@ -1,0 +1,32 @@
+{
+    "ROSMONTIS-TODO.title": "",
+    "ROSMONTIS-TODO.description": "",
+    "ROSMONTIS-TODO.smartDescription": "",
+
+    "ROSMONTIS-TOUCH_POWER.title": "触感",
+    "ROSMONTIS-TOUCH_POWER.description": "手牌上限+1。\n你每回合第一张因[gold]虚无[/gold]而消耗的牌会返回你的手牌。",
+    "ROSMONTIS-TOUCH_POWER.smartDescription": "手牌上限+{Amount}（至多+5）。\n你每回合前{Amount}张因[gold]虚无[/gold]而消耗的牌会返回你的手牌。",
+
+    "ROSMONTIS-DISCRETE_POWER.title": "离散",
+    "ROSMONTIS-DISCRETE_POWER.description": "每层离散使这名生物受到的攻击伤害增加1％。\n立即获得1种随机矢量（仅限一次）。",
+
+    "ROSMONTIS-THOUGHT_TURBULENCE_POWER.title": "思绪乱流",
+    "ROSMONTIS-THOUGHT_TURBULENCE_POWER.description": "每当这名生物造成或受到1次攻击，获得1层离散。每触发9次，将一张余震+加入来源的手牌。",
+
+    "ROSMONTIS-INORGANIC_POWER.title": "无机物",
+    "ROSMONTIS-INORGANIC_POWER.description": "每当这名生物造成或受到3次攻击，受到的下一次攻击伤害提升25％。每触发3次，获得1层易伤。",
+
+    "ROSMONTIS-WITCHCRAFT_NIGHT_POWER.title": "巫术之夜",
+    "ROSMONTIS-WITCHCRAFT_NIGHT_POWER.description": "每当这名生物造成或受到3次攻击，在本回合失去2点力量。每触发3次，失去2点力量。",
+
+    "ROSMONTIS-MIMICRY_POWER.title": "拟生态",
+    "ROSMONTIS-MIMICRY_POWER.description": "每当这名生物造成或受到9次攻击，获得2层虚弱。每触发1次，虚弱额外使这名生物降低5％攻击伤害。",
+
+    "ROSMONTIS-INORGANIC_MARK_POWER.title": "无机裂痕",
+    "ROSMONTIS-INORGANIC_MARK_POWER.description": "受到的下一次攻击伤害提升25％。",
+    "ROSMONTIS-INORGANIC_MARK_POWER.smartDescription": "受到的下一次攻击伤害提升{Amount}*25％。",
+    
+    "ROSMONTIS-WEAK_RESONANCE_POWER.title": "虚弱回响",
+    "ROSMONTIS-WEAK_RESONANCE_POWER.description": "虚弱额外使这名生物降低5％攻击伤害。",
+    "ROSMONTIS-WEAK_RESONANCE_POWER.smartDescription": "虚弱额外使这名生物降低{Amount}*5％攻击伤害。"
+}

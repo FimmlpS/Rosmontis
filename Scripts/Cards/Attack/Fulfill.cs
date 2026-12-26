@@ -1,0 +1,54 @@
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
+using Rosmontis.Scripts.Cards.Status;
+using Rosmontis.Scripts.Pools;
+
+namespace Rosmontis.Scripts.Cards.Attack;
+
+[Pool(typeof(RosmontisCardPool))]
+public class Fulfill : AbstractRosmontisCard
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [
+        new DamageVar(8, ValueProp.Move)
+    ];
+
+    public Fulfill() : base(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+    {
+    }
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        int damageCount = 1;
+        if(PileType.Hand.GetPile(Owner).Cards.Count(c=>c is Convention) > 0)
+        {
+            damageCount++;
+        }
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .FromCard(this, cardPlay)
+            .Targeting(cardPlay.Target)
+            .WithHitCount(damageCount)
+            .Execute(choiceContext);
+    }
+
+    protected override bool ShouldGlowGoldInternal
+    {
+        get
+        {
+            if(CombatState == null || Owner == null)
+            {
+                return false;
+            }
+            return PileType.Hand.GetPile(Owner).Cards.Count(c=>c is Convention) > 0;
+        }   
+    }
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2);
+    }
+}

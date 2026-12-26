@@ -1,0 +1,20 @@
+{
+    "ROSMONTIS-ATTACK.title": "Strike",
+    "ROSMONTIS-ATTACK.description": "Deal {Damage:diff()} damage.",
+
+    "ROSMONTIS-DEFEND.title": "Defend",
+    "ROSMONTIS-DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+    "BASIC-COMMON": "",
+
+    "ROSMONTIS-TODO.title": "",
+    "ROSMONTIS-TODO.description": "",
+
+    "COMMON-UNCOMMON": "",
+
+    "UNCOMMON-RARE": "",
+
+    "RARE-ANCIENT": "",
+
+    "ANCIENT-SPECIAL": ""
+}
