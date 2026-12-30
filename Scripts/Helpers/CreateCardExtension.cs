@@ -6,17 +6,16 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 
-namespace Rosmontis.Scripts.Helpers;
+namespace Rosmontisa.Scripts.Helpers;
 
 public static class CardPlayField
 {
     public static SpireField<CardPlay, decimal> damageReceivedBeforePlay = new SpireField<CardPlay, decimal>(()=>0);
-    public static SpireField<CardPlay, decimal> damageReceivedAfterPlay = new SpireField<CardPlay, decimal>(()=>0);
+    public static SpireField<CardPlay, int> handCount = new(() => 0);
+    public static SpireField<CardPlay, int> handIndex = new(() => -1);
 
-    public static decimal DamageDuringCardPlay(CardPlay cardPlay)
-    {
-        return Math.Max(0,damageReceivedAfterPlay[cardPlay] - damageReceivedBeforePlay[cardPlay]);
-    }
+    // 直接按历史记录实时求和（含 OnPlay 与 AfterCardPlayed 期间由卡牌修饰额外造成、CardSource 为该牌的伤害）
+    public static decimal DamageDuringCardPlay(CardPlay cardPlay) => DamageDealtSoFar(cardPlay);
 
     public static decimal DamageDealtSoFar(CardPlay cardPlay)
     {

@@ -14,7 +14,7 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.addons.mega_text;
 
-namespace Rosmontis.Scripts.Order;
+namespace Rosmontisa.Scripts.Order;
 
 /// <summary>
 /// 手牌「前置 / 后置 N 张」的自定义选牌会话（挂在 <see cref="NPlayerHand"/> 下的浮层 Control）。
@@ -24,7 +24,7 @@ namespace Rosmontis.Scripts.Order;
 ///     （<see cref="HandPosHelper"/>，超过 10 个时自行外推）排布；</item>
 ///   <item>鼠标悬浮可选的牌会出现金色弧形箭头指向下一个待填槽位；点击卡牌或按对应数字键（1-9/0）
 ///     即把该牌放入下一个槽位（选择顺序 = 槽位 1、2、…；后置同理，第一张占最左的 1 号槽位）；</item>
-///   <item>选满 N 张后结束会话，由 <see cref="CardOrderCmd"/> 统一改动手牌堆顺序；右键 / Esc 取消；</item>
+///   <item>选满 N 张后结束会话，由 <see cref="CardOrderCmd"/> 统一改动手牌堆顺序；前置 / 后置不可人为取消，右键与 Esc 只被吞掉、界面保留；</item>
 ///   <item>会话期间临时把 <see cref="NPlayerHand.CurrentMode"/> 设为 SimpleSelect、显示原版
 ///     SelectModeBackstop 与 SelectionHeader，从而复用原版的禁用出牌 / 结束回合 / 提示条样式。</item>
 /// </list>
@@ -59,6 +59,9 @@ internal sealed partial class HandOrderSelectSession : Control
     private Control? _backstop;
     private Tween? _backstopTween;
     private TaskCompletionSource<IReadOnlyList<CardModel>> _tcs = new();
+    private bool _repeatUntilSame;
+    private CardModel? _lastChosen;
+    private readonly List<CardModel> _moved = [];
 
     private bool _finished;
     private bool _modeEntered;
@@ -72,7 +75,7 @@ internal sealed partial class HandOrderSelectSession : Control
 
     public static HandOrderSelectSession? Start(
         NPlayerHand hand, Player player, OrderKind kind, int targetCount,
-        List<CardModel> eligible, LocString prompt)
+        List<CardModel> eligible, LocString prompt, bool repeatUntilSame = false)
     {
         if (Active != null || !GodotObject.IsInstanceValid(hand))
         {
@@ -86,6 +89,7 @@ internal sealed partial class HandOrderSelectSession : Control
             _targetCount = targetCount,
             _eligible = eligible,
             _prompt = prompt,
+            _repeatUntilSame = repeatUntilSame,
         };
         Active = session;
         hand.AddChild(session);
@@ -174,6 +178,7 @@ internal sealed partial class HandOrderSelectSession : Control
                 SlotNumber = i,
             };
             container.AddChild(slot);
+            container.MoveChild(slot, i - 1);
             _slotNodes.Add(slot);
         }
 
@@ -193,10 +198,10 @@ internal sealed partial class HandOrderSelectSession : Control
             return;
         }
 
+        // 前置 / 后置是强制选择：ESC 与右键都不取消，只吞掉事件，保持界面停留等待玩家选牌。
         if (@event.IsActionPressed(MegaInput.cancel)
             || (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Right }))
         {
-            Cancel();
             GetViewport()?.SetInputAsHandled();
             return;
         }
@@ -254,12 +259,65 @@ internal sealed partial class HandOrderSelectSession : Control
         _selected.Add(card);
         if (_selected.Count >= _targetCount)
         {
-            Finish(_selected.ToList(), completed: true);
+            if (_repeatUntilSame)
+            {
+                HandleRepeatSelection();
+            }
+            else
+            {
+                Finish(_selected.ToList(), completed: true);
+            }
         }
         else
         {
             OnSelectionChanged();
         }
+    }
+
+    // 连续后置/前置模式：立即把选中的牌移到目标位置并重置槽位，直到再次选到与上一次相同的牌
+    private void HandleRepeatSelection()
+    {
+        List<CardModel> picked = _selected.ToList();
+        bool sameAsLast = _lastChosen != null && picked.Count == 1 && ReferenceEquals(picked[0], _lastChosen);
+        CardPile? pile = picked[0].Pile;
+        if (pile == null || picked.Any(c => c.Pile != pile))
+        {
+            Finish(Array.Empty<CardModel>(), completed: false);
+            return;
+        }
+
+        // 先按预期的新牌堆顺序更新候选列表，保证 MoveWithinPile 触发的布局刷新用的是新顺序
+        List<CardModel> reordered = _eligible.Where(c => !picked.Contains(c)).ToList();
+        if (_kind == OrderKind.Front)
+        {
+            reordered.InsertRange(0, picked);
+        }
+        else
+        {
+            reordered.AddRange(picked);
+        }
+        _eligible = reordered;
+        _eligibleSet = [.. _eligible];
+        _holders = [];
+        foreach (CardModel c in _eligible)
+        {
+            if (_hand.GetCardHolder(c) is NHandCardHolder h)
+            {
+                _holders.Add(h);
+            }
+        }
+
+        CardOrder.MoveWithinPile(pile, picked, _kind);
+        _moved.AddRange(picked);
+        _lastChosen = picked[^1];
+        _selected.Clear();
+
+        if (sameAsLast)
+        {
+            Finish(_moved.ToList(), completed: true);
+            return;
+        }
+        OnSelectionChanged();
     }
 
     private CardModel? SelectableAt(int orderIndex)
@@ -483,6 +541,19 @@ internal sealed partial class HandOrderSelectSession : Control
             if (holder.Visible != eligible)
             {
                 holder.Visible = eligible;
+            }
+            if (eligible)
+            {
+                // 打出的牌仍在播放动画时（HasDraggedHolder），原版 RefreshLayout 会把所有 Hitbox 设为 Ignore；
+                // 选牌期间必须强制恢复可点击，否则 0 前置等待直接弹出界面的卡（如 Dying）鼠标点不动。
+                if (!holder.Hitbox.IsEnabled)
+                {
+                    holder.Hitbox.Enable();
+                }
+                if (holder.Hitbox.MouseFilter != MouseFilterEnum.Stop)
+                {
+                    holder.Hitbox.MouseFilter = MouseFilterEnum.Stop;
+                }
             }
         }
 

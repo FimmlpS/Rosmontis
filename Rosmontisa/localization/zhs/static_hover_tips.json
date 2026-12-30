@@ -1,0 +1,11 @@
+{
+    "ROSMONTISA-SKIN.title": "选择皮肤",
+    "ROSMONTISA-SKIN.name.0": "默认",
+    "ROSMONTISA-SKIN.name.1": "拥抱新生",
+    "ROSMONTISA-SKIN.name.2": "轻盈一梦",
+
+    "ROSMONTISA-ORDER-FRONT.title": "选择要前置的牌（{Amount}张）",
+    "ROSMONTISA-ORDER-BACK.title": "选择要后置的牌（{Amount}张）",
+    "ROSMONTISA-ORDER-BACK-REPEAT.title": "选择要后置的牌（{Amount}张），重复选牌直至与上一次相同",
+    "ROSMONTISA-LOST_MARK_MODIFIER.text": "「迷失」造成{Damage:diff()}点伤害。"
+}

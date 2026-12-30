@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "generated_by": "arknights-spine-forge",
+  "forge_version": "1.3.0",
+  "generated_at": "2026-12-16T11:02:32.668169+00:00",
+  "character": {
+    "id": "char_391_rosmon",
+    "display_name": "迷迭香",
+    "mod_id": "Rosmontisa",
+    "content_root": "res://Rosmontisa",
+    "spine_version": "4.2.11"
+  },
+  "default_key": "Default",
+  "fixes": {
+    "rotation_keys_unwrapped": true,
+    "converter_rotation_restore": true,
+    "front_relaxed_loop": "relaxed_loop is cloned from Idle on every front skeleton; Attack cloned from Default",
+    "rest_shop_visibility_baked": true,
+    "textures_unpremultiplied": true,
+    "atlas_page_scale_normalized": true,
+    "deform_restore": "3.8 deform -> 4.2 attachments; source/output vertex stats are compared and restored if needed"
+  },
+  "notes": [
+    "Default (默认): 旋转展开 front 332 / build 101；bake 11 槽；反预乘 2 张贴图；deform 源/输出一致=True。",
+    "Epoque (拥抱新生): 旋转展开 front 117 / build 35；bake 4 槽；反预乘 1 张贴图；deform 源/输出一致=True。",
+    "Sale (轻盈一梦): 旋转展开 front 0 / build 12；bake 55 槽；反预乘 2 张贴图；deform 源/输出一致=True。"
+  ],
+  "scene_contract": {
+    "model_scale": 0.6,
+    "bounds": {
+      "left": -124.0,
+      "top": -266.0,
+      "right": 126.0,
+      "bottom": 20.61087
+    },
+    "center_pos": [
+      82,
+      -123
+    ],
+    "intent_pos": [
+      0,
+      -263
+    ],
+    "rest_root": {
+      "position": [
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  },
+  "animation_contract": {
+    "battle": {
+      "idle": "Idle",
+      "die": "Die",
+      "attack": "Attack",
+      "cast": "Skill_2"
+    },
+    "relaxed_front": "relaxed_loop (copy of Idle)",
+    "rest_loops": [
+      "overgrowth_loop",
+      "hive_loop",
+      "glory_loop"
+    ],
+    "merchant": "relaxed_loop"
+  },
+  "existing_code_mapping": {
+    "file": "Scripts/Characters/Rosmontis.cs",
+    "idle": "Idle",
+    "die": "Die",
+    "attack": "Attack",
+    "cast": "Skill_2",
+    "note": "SetupCustomAnimationStates uses SetupAnimationState(controller, \"Idle\", \"Die\", false, null, false, \"Attack\", false, \"Skill_2\", false)."
+  },
+  "skins": [
+    {
+      "key": "Default",
+      "display_name": "默认",
+      "source_folder": "defaultskin",
+      "slug": "rosmon_default",
+      "assets": {
+        "front_tres": "res://Rosmontisa/images/char/rosmon_default/front/rosmon_default_front.tres",
+        "front_atlas": "res://Rosmontisa/images/char/rosmon_default/front/char_391_rosmon.atlas",
+        "front_skel": "res://Rosmontisa/images/char/rosmon_default/front/char_391_rosmon.skel",
+        "build_tres": "res://Rosmontisa/images/char/rosmon_default/build/rosmon_default_build.tres",
+        "build_atlas": "res://Rosmontisa/images/char/rosmon_default/build/build_char_391_rosmon.atlas",
+        "build_skel": "res://Rosmontisa/images/char/rosmon_default/build/build_char_391_rosmon.skel"
+      },
+      "atlas_sources": {
+        "front": "own",
+        "build": "build"
+      },
+      "scenes": {
+        "model": "res://Rosmontisa/scenes/rosmon_default_model.tscn",
+        "rest": "res://Rosmontisa/scenes/rosmon_default_rest.tscn",
+        "merchant": "res://Rosmontisa/scenes/rosmon_default_merchant.tscn"
+      },
+      "animations": {
+        "front": [
+          "Attack_A",
+          "Attack_B",
+          "Default",
+          "Die",
+          "Idle",
+          "Skill_2",
+          "Skill_3_Begin",
+          "Skill_3_End",
+          "Skill_3_Loop",
+          "Start",
+          "Stun",
+          "Stun_Skill_3",
+          "Attack",
+          "relaxed_loop"
+        ],
+        "build": [
+          "Default",
+          "Interact",
+          "Move",
+          "Relax",
+          "Sit",
+          "Sleep",
+          "overgrowth_loop",
+          "hive_loop",
+          "glory_loop",
+          "relaxed_loop"
+        ]
+      },
+      "cloned": {
+        "front": {
+          "Attack": "Default",
+          "relaxed_loop": "Idle"
+        },
+        "build": {
+          "overgrowth_loop": "Sit",
+          "hive_loop": "Sit",
+          "glory_loop": "Sit",
+          "relaxed_loop": "Relax"
+        }
+      },
+      "processing": {
+        "rotation_keys_unwrapped": 433,
+        "rotation_keys_restored": 0,
+        "baked_rest_shop_animations": [
+          "Sit",
+          "Relax"
+        ],
+        "baked_cleared_slots": 11,
+        "textures_unpremultiplied": [
+          "char_391_rosmon.png",
+          "build_char_391_rosmon.png"
+        ],
+        "deform_keyframes_lost": 0,
+        "deform_vertices_lost": 0,
+        "deform_keyframes_restored": 0,
+        "deform_stats_source": {
+          "total": 2751,
+          "nonempty": 1325,
+          "vertices": 57236
+        },
+        "deform_stats_output": {
+          "total": 2751,
+          "nonempty": 1325,
+          "vertices": 57236
+        }
+      },
+      "warnings": [
+        "char_391_rosmon.png: unpremultiplied alpha (removed dark fringes)",
+        "build_char_391_rosmon.png: unpremultiplied alpha (removed dark fringes)",
+        "atlas page build_char_391_rosmon.png is 448x448 but the atlas declares 672x672; rescaled region coords by 0.666667"
+      ],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "char_391_rosmon.png: unpremultiplied alpha (removed dark fringes)",
+          "build_char_391_rosmon.png: unpremultiplied alpha (removed dark fringes)",
+          "atlas page build_char_391_rosmon.png is 448x448 but the atlas declares 672x672; rescaled region coords by 0.666667",
+          "neither atlas is complete; build atlas misses 1 vs front 8 ; using build (missing: F_Diary_3)"
+        ]
+      }
+    },
+    {
+      "key": "Epoque",
+      "display_name": "拥抱新生",
+      "source_folder": "char_391_rosmon_epoque_17",
+      "slug": "rosmon_epoque_17",
+      "assets": {
+        "front_tres": "res://Rosmontisa/images/char/rosmon_epoque_17/front/rosmon_epoque_17_front.tres",
+        "front_atlas": "res://Rosmontisa/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.atlas",
+        "front_skel": "res://Rosmontisa/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.skel",
+        "build_tres": "res://Rosmontisa/images/char/rosmon_epoque_17/build/rosmon_epoque_17_build.tres",
+        "build_atlas": "res://Rosmontisa/images/char/rosmon_epoque_17/build/build_char_391_rosmon_epoque_17.atlas",
+        "build_skel": "res://Rosmontisa/images/char/rosmon_epoque_17/build/build_char_391_rosmon_epoque_17.skel"
+      },
+      "atlas_sources": {
+        "front": "own",
+        "build": "build"
+      },
+      "scenes": {
+        "model": "res://Rosmontisa/scenes/rosmon_epoque_17_model.tscn",
+        "rest": "res://Rosmontisa/scenes/rosmon_epoque_17_rest.tscn",
+        "merchant": "res://Rosmontisa/scenes/rosmon_epoque_17_merchant.tscn"
+      },
+      "animations": {
+        "front": [
+          "Attack_A",
+          "Attack_B",
+          "Default",
+          "Die",
+          "Idle",
+          "Skill_2",
+          "Skill_3_Begin",
+          "Skill_3_End",
+          "Skill_3_Loop",
+          "Start",
+          "Stun",
+          "Stun_Skill_3",
+          "Attack",
+          "relaxed_loop"
+        ],
+        "build": [
+          "Default",
+          "Interact",
+          "Move",
+          "Relax",
+          "Sit",
+          "Sleep",
+          "Special",
+          "overgrowth_loop",
+          "hive_loop",
+          "glory_loop",
+          "relaxed_loop"
+        ]
+      },
+      "cloned": {
+        "front": {
+          "Attack": "Default",
+          "relaxed_loop": "Idle"
+        },
+        "build": {
+          "overgrowth_loop": "Sit",
+          "hive_loop": "Sit",
+          "glory_loop": "Sit",
+          "relaxed_loop": "Relax"
+        }
+      },
+      "processing": {
+        "rotation_keys_unwrapped": 152,
+        "rotation_keys_restored": 0,
+        "baked_rest_shop_animations": [
+          "Sit",
+          "Relax"
+        ],
+        "baked_cleared_slots": 4,
+        "textures_unpremultiplied": [
+          "build_char_391_rosmon_epoque_17.png"
+        ],
+        "deform_keyframes_lost": 0,
+        "deform_vertices_lost": 0,
+        "deform_keyframes_restored": 0,
+        "deform_stats_source": {
+          "total": 1584,
+          "nonempty": 296,
+          "vertices": 5750
+        },
+        "deform_stats_output": {
+          "total": 1584,
+          "nonempty": 296,
+          "vertices": 5750
+        }
+      },
+      "warnings": [
+        "build_char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
+        "atlas page build_char_391_rosmon_epoque_17.png is 416x416 but the atlas declares 624x624; rescaled region coords by 0.666667"
+      ],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "build_char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
+          "atlas page build_char_391_rosmon_epoque_17.png is 416x416 but the atlas declares 624x624; rescaled region coords by 0.666667",
+          "neither atlas is complete; build atlas misses 1 vs front 7 ; using build (missing: F_L_Hand2)"
+        ]
+      }
+    },
+    {
+      "key": "Sale",
+      "display_name": "轻盈一梦",
+      "source_folder": "char_391_rosmon_sale_16",
+      "slug": "rosmon_sale_16",
+      "assets": {
+        "front_tres": "res://Rosmontisa/images/char/rosmon_sale_16/front/rosmon_sale_16_front.tres",
+        "front_atlas": "res://Rosmontisa/images/char/rosmon_sale_16/front/char_391_rosmon_sale_16.atlas",
+        "front_skel": "res://Rosmontisa/images/char/rosmon_sale_16/front/char_391_rosmon_sale_16.skel",
+        "build_tres": "res://Rosmontisa/images/char/rosmon_sale_16/build/rosmon_sale_16_build.tres",
+        "build_atlas": "res://Rosmontisa/images/char/rosmon_sale_16/build/build_char_391_rosmon_sale_16.atlas",
+        "build_skel": "res://Rosmontisa/images/char/rosmon_sale_16/build/build_char_391_rosmon_sale_16.skel"
+      },
+      "atlas_sources": {
+        "front": "own",
+        "build": "build"
+      },
+      "scenes": {
+        "model": "res://Rosmontisa/scenes/rosmon_sale_16_model.tscn",
+        "rest": "res://Rosmontisa/scenes/rosmon_sale_16_rest.tscn",
+        "merchant": "res://Rosmontisa/scenes/rosmon_sale_16_merchant.tscn"
+      },
+      "animations": {
+        "front": [
+          "Attack_A",
+          "Attack_B",
+          "Default",
+          "Die",
+          "Idle",
+          "Skill_2",
+          "Skill_3_Begin",
+          "Skill_3_End",
+          "Skill_3_Loop",
+          "Start",
+          "Stun",
+          "Stun_SKill_3",
+          "Attack",
+          "relaxed_loop"
+        ],
+        "build": [
+          "Default",
+          "Interact",
+          "Move",
+          "Relax",
+          "Sit",
+          "Sleep",
+          "Special",
+          "overgrowth_loop",
+          "hive_loop",
+          "glory_loop",
+          "relaxed_loop"
+        ]
+      },
+      "cloned": {
+        "front": {
+          "Attack": "Default",
+          "relaxed_loop": "Idle"
+        },
+        "build": {
+          "overgrowth_loop": "Sit",
+          "hive_loop": "Sit",
+          "glory_loop": "Sit",
+          "relaxed_loop": "Relax"
+        }
+      },
+      "processing": {
+        "rotation_keys_unwrapped": 12,
+        "rotation_keys_restored": 0,
+        "baked_rest_shop_animations": [
+          "Sit",
+          "Relax"
+        ],
+        "baked_cleared_slots": 55,
+        "textures_unpremultiplied": [
+          "char_391_rosmon_sale_16.png",
+          "build_char_391_rosmon_sale_16.png"
+        ],
+        "deform_keyframes_lost": 0,
+        "deform_vertices_lost": 0,
+        "deform_keyframes_restored": 0,
+        "deform_stats_source": {
+          "total": 4290,
+          "nonempty": 358,
+          "vertices": 20067
+        },
+        "deform_stats_output": {
+          "total": 4290,
+          "nonempty": 358,
+          "vertices": 20067
+        }
+      },
+      "warnings": [
+        "char_391_rosmon_sale_16.png: unpremultiplied alpha (removed dark fringes)",
+        "build_char_391_rosmon_sale_16.png: unpremultiplied alpha (removed dark fringes)",
+        "atlas page build_char_391_rosmon_sale_16.png is 616x616 but the atlas declares 920x920; rescaled region coords by 0.669565"
+      ],
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "char_391_rosmon_sale_16.png: unpremultiplied alpha (removed dark fringes)",
+          "build_char_391_rosmon_sale_16.png: unpremultiplied alpha (removed dark fringes)",
+          "atlas page build_char_391_rosmon_sale_16.png is 616x616 but the atlas declares 920x920; rescaled region coords by 0.669565",
+          "front atlas misses 26 build regions; using the build atlas"
+        ]
+      }
+    }
+  ]
+}

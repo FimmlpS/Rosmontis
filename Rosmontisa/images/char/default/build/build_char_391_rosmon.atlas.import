@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://dldheih1q6ls"
+path="res://.godot/imported/build_char_391_rosmon.atlas-999e9a8c75efda9890fae9e3a5cd7093.spatlas"
+
+[deps]
+
+source_file="res://Rosmontisa/images/char/default/build/build_char_391_rosmon.atlas"
+dest_files=["res://.godot/imported/build_char_391_rosmon.atlas-999e9a8c75efda9890fae9e3a5cd7093.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

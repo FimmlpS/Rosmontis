@@ -4,9 +4,9 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
-using Rosmontis.Scripts.Pools;
+using Rosmontisa.Scripts.Pools;
 
-namespace Rosmontis.Scripts.Cards.Attack;
+namespace Rosmontisa.Scripts.Cards.Attack;
 
 [Pool(typeof(RosmontisCardPool))]
 public class Strike : AbstractRosmontisCard

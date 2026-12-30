@@ -112,6 +112,9 @@ var duration := 1.0
 var loop_time := 0.0
 var world_space := false
 var screen_global := false
+var front_particles := false
+## Canvas-global y line: stretched particles are clipped below it (2D ground).
+var clip_canvas_y := INF
 var force_world_particles := false
 var player: Node2D
 var sort_mode := 0
@@ -318,11 +321,9 @@ func setup(p_ps: Dictionary, p_pr: Dictionary, p_tex: Texture2D, points: PackedV
 	if screen_global:
 		mesh_inst.top_level = true
 		mesh_inst.position = Vector2.ZERO
-		# top_level 粒子在画布全局空间里模拟；它们的 z 也按画布绝对坐标算，
-		# 相对 z（bucket/order）会直接盖到 UI（战斗世界在 -10，UI 在 0）。
-		# 固定为 -1：世界之上、UI（卡牌/回忆界面）之下。
-		mesh_inst.z_as_relative = false
-		mesh_inst.z_index = -1
+		if front_particles:
+			mesh_inst.z_as_relative = false
+			mesh_inst.z_index = -1
 	add_child(mesh_inst)
 	if prewarm and not screen_global:
 		started = true
@@ -605,7 +606,7 @@ func _update(delta: float) -> void:
 		p["c2"] = _custom_color(1, t, int(p["seed"]))
 		i += 1
 	if started:
-		if rate > 0.0 and parts.size() < max_particles and (loop or parts.size() < 800):
+		if rate > 0.0 and parts.size() < max_particles and (loop or time < duration):
 			emit_acc += rate * delta
 			var n := mini(int(emit_acc), max_particles - parts.size())
 			# Consume only what was actually emitted; keep at most one
@@ -640,6 +641,26 @@ func _update(delta: float) -> void:
 						b["next_k"] = int(b["next_k"]) + 1
 					else:
 						break
+
+## True once a one-shot system has emitted everything and all particles died
+## (official Effect lifecycle: the effect finishes when its systems are done).
+func is_finished() -> bool:
+	if loop or not started:
+		return false
+	if not parts.is_empty():
+		return false
+	if rate > 0.0 and time < duration:
+		return false
+	for b in bursts:
+		var cycles := int(b["cycles"])
+		if cycles <= 0:
+			if time < duration:
+				return false
+			continue
+		var interval := maxf(float(b["interval"]), 0.0001)
+		if time < float(b["t"]) + (cycles - 1) * interval:
+			return false
+	return true
 
 ## True when the system is an active looping emitter and therefore should
 ## replace a max-1 particle in place instead of leaving an emission gap.
@@ -1059,6 +1080,103 @@ func _build_mesh_particles() -> void:
 			oi += 3
 	_write_arrays(verts, uvs, cols, idx, PackedFloat32Array(), PackedFloat32Array())
 
+## Screen-space particle mesh with a horizontal ground clip: quads are
+## polygon-clipped against y <= clip_canvas_y so a stretched fall trail does
+## not extend past the hit point (the 3D client is occluded by the ground).
+func _build_screen_clipped(n: int, order: Array, vh: float) -> void:
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	var cust0 := PackedFloat32Array()
+	var cust1 := PackedFloat32Array()
+	for k in n:
+		var p: Dictionary = parts[int(order[k])]
+		var uv4: Vector4 = p["uv"]
+		var col: Color = p["col"]
+		var cc1: Color = p["c1"]
+		var cc2: Color = p["c2"]
+		var sx := maxf(float(p["sx"]), 0.5)
+		var sy := maxf(float(p["sy"]), 0.5)
+		var center: Vector2 = p["p"]
+		var v2: Vector2 = p.get("tv", p["v"])
+		var sp := v2.length()
+		var dir := v2 / sp if sp > 1e-5 else Vector2(0, -1)
+		var ax := Vector2(1, 0)
+		var ay := Vector2(0, 1)
+		if render_mode == "stretch":
+			var length := absf(sy * length_scale + sp * velocity_scale)
+			if length < 0.001:
+				length = sy * maxf(absf(length_scale), 1.0)
+			var roll := float(p["rot"])
+			var cr := cos(roll)
+			var sr := sin(roll)
+			var sdir := Vector2(dir.x * cr - dir.y * sr, dir.x * sr + dir.y * cr)
+			var across := Vector2(-sdir.y, sdir.x)
+			ax = sdir * length
+			ay = across * sx
+			center -= sdir * (length * 0.5)
+		else:
+			var ar := float(p.get("align_rot", 0.0)) if align_mode == "local" else 0.0
+			var ca := cos(ar); var sa := sin(ar)
+			ax = Vector2(ca, sa) * sx
+			ay = Vector2(-sa, ca) * sy
+			var roll2 := float(p["rot"])
+			var cr2 := cos(roll2); var sr2 := sin(roll2)
+			var rx := ax * cr2 + ay * sr2
+			var ry := -ax * sr2 + ay * cr2
+			ax = rx; ay = ry
+		if max_size > 0.0 and max_size <= 2.0:
+			var limit := max_size * vh
+			var big := maxf(ax.length(), ay.length())
+			if big > limit and big > 1e-6:
+				var fit := limit / big
+				ax *= fit; ay *= fit
+		var v_top := 1.0 - uv4.y - uv4.w
+		var v_bottom := 1.0 - uv4.y
+		var uv_corners := [
+			Vector2(uv4.x, v_bottom),
+			Vector2(uv4.x + uv4.z, v_bottom),
+			Vector2(uv4.x, v_top),
+			Vector2(uv4.x + uv4.z, v_top),
+		]
+		var signs := [Vector2(-0.5, -0.5), Vector2(0.5, -0.5), Vector2(-0.5, 0.5), Vector2(0.5, 0.5)]
+		var cyclic := [0, 1, 3, 2]
+		var poly_p := PackedVector2Array()
+		var poly_uv := PackedVector2Array()
+		for c in cyclic:
+			var q: Vector2 = signs[c]
+			poly_p.append(center + ax * q.x + ay * q.y)
+			poly_uv.append(uv_corners[c])
+		var out_p := PackedVector2Array()
+		var out_uv := PackedVector2Array()
+		var m := poly_p.size()
+		for i in m:
+			var a := poly_p[i]
+			var b := poly_p[(i + 1) % m]
+			var ua := poly_uv[i]
+			var ub := poly_uv[(i + 1) % m]
+			var ain := a.y <= clip_canvas_y
+			var bin := b.y <= clip_canvas_y
+			if ain:
+				out_p.append(a); out_uv.append(ua)
+			if ain != bin and absf(b.y - a.y) > 1e-6:
+				var t := (clip_canvas_y - a.y) / (b.y - a.y)
+				out_p.append(a.lerp(b, t)); out_uv.append(ua.lerp(ub, t))
+		if out_p.size() < 3:
+			continue
+		var base := verts.size()
+		for j in out_p.size():
+			verts.append(Vector3(out_p[j].x, out_p[j].y, 0))
+			uvs.append(out_uv[j])
+			cols.append(col)
+			if cvs_enabled:
+				cust0.append(cc1.r); cust0.append(cc1.g); cust0.append(cc1.b); cust0.append(cc1.a)
+				cust1.append(cc2.r); cust1.append(cc2.g); cust1.append(cc2.b); cust1.append(cc2.a)
+		for j in range(1, out_p.size() - 1):
+			idx.append(base); idx.append(base + j); idx.append(base + j + 1)
+	_write_arrays(verts, uvs, cols, idx, cust0, cust1)
+
 func _write_arrays(verts: PackedVector3Array, uvs: PackedVector2Array, cols: PackedColorArray,
 		idx: PackedInt32Array, cust0: PackedFloat32Array, cust1: PackedFloat32Array) -> void:
 	var arrays := []
@@ -1084,6 +1202,9 @@ func _build_screen() -> void:
 		return
 	mesh_inst.visible = true
 	var order := _sort_indices(n)
+	if clip_canvas_y < 1.0e20:
+		_build_screen_clipped(n, order, get_viewport_rect().size.y)
+		return
 	var verts := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	var cols := PackedColorArray()

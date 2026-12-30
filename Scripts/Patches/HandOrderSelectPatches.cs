@@ -1,9 +1,9 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
-using Rosmontis.Scripts.Order;
+using Rosmontisa.Scripts.Order;
 
-namespace Rosmontis.Scripts.Patches;
+namespace Rosmontisa.Scripts.Patches;
 
 /// <summary>选牌会话激活时截获 NPlayerHand.RefreshLayout，改由会话自己排布手牌与空位框。</summary>
 [HarmonyPatch(typeof(NPlayerHand), "RefreshLayout")]

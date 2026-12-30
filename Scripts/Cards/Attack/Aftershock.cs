@@ -10,9 +10,10 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
-using Rosmontis.Scripts.Helpers;
+using Rosmontisa.Scripts.Effects;
+using Rosmontisa.Scripts.Helpers;
 
-namespace Rosmontis.Scripts.Cards.Attack;
+namespace Rosmontisa.Scripts.Cards.Attack;
 
 [Pool(typeof(TokenCardPool))]
 public class Aftershock : AbstractRosmontisCard
@@ -32,6 +33,7 @@ public class Aftershock : AbstractRosmontisCard
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
+        RosmontisCombatVfx.PlayRingExpand(cardPlay.Target);
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)

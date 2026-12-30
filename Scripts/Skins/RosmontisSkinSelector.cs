@@ -10,9 +10,9 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
-using RosmontisCharacter = Rosmontis.Scripts.Characters.Rosmontis;
+using RosmontisCharacter = Rosmontisa.Scripts.Characters.Rosmontis;
 
-namespace Rosmontis.Scripts.Skins;
+namespace Rosmontisa.Scripts.Skins;
 
 /// <summary>
 /// 角色选择界面右侧的皮肤选择器（交互与布局沿用 Reed / Typhon）：
@@ -156,7 +156,7 @@ public sealed partial class RosmontisSkinSelector : Control
         try
         {
             int index = RosmontisSkins.Index;
-            _title.Text = new LocString("static_hover_tips", "ROSMONTIS-SKIN.title").GetFormattedText();
+            _title.Text = new LocString("static_hover_tips", "ROSMONTISA-SKIN.title").GetFormattedText();
             _current.Text = RosmontisSkins.NameOf(index);
             _next.Text = RosmontisSkins.NameOf((index + 1) % RosmontisSkins.All.Count);
             BuildPreview(index);

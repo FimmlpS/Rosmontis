@@ -6,13 +6,13 @@ using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
-using Rosmontis.Scripts.Cards.Attack;
-using Rosmontis.Scripts.Cards.Skill;
-using Rosmontis.Scripts.Pools;
-using Rosmontis.Scripts.Relics;
-using Rosmontis.Scripts.Skins;
+using Rosmontisa.Scripts.Cards.Attack;
+using Rosmontisa.Scripts.Cards.Skill;
+using Rosmontisa.Scripts.Pools;
+using Rosmontisa.Scripts.Relics;
+using Rosmontisa.Scripts.Skins;
 
-namespace Rosmontis.Scripts.Characters;
+namespace Rosmontisa.Scripts.Characters;
 
 public class Rosmontis : PlaceholderCharacterModel
 {
@@ -27,22 +27,22 @@ public class Rosmontis : PlaceholderCharacterModel
     // 人物模型 tscn 路径：皮肤选择器选中的那一套（战斗/篝火/商店三处一起换）。
     public override string CustomVisualPath => RosmontisSkins.Current.ModelPath;
     // 人物头像路径。
-    public override string CustomIconTexturePath => "res://Rosmontis/images/icon/character_icon_rosmontis.png";
+    public override string CustomIconTexturePath => "res://Rosmontisa/images/icon/character_icon_rosmontis.png";
     // 人物头像 2 号。
-    public override string CustomIconPath => "res://Rosmontis/scenes/RosmontisIcon.tscn";
+    public override string CustomIconPath => "res://Rosmontisa/scenes/RosmontisIcon.tscn";
     // 能量表盘 tscn 路径。
-    public override string CustomEnergyCounterPath => "res://Rosmontis/scenes/RosmontisEnergy.tscn";
+    public override string CustomEnergyCounterPath => "res://Rosmontisa/scenes/RosmontisEnergy.tscn";
     // 篝火休息动画。
     public override string CustomRestSiteAnimPath => RosmontisSkins.Current.RestPath;
     // 商店人物动画。
     public override string CustomMerchantAnimPath => RosmontisSkins.Current.MerchantPath;
 
     // 人物选择背景。
-    public override string CustomCharacterSelectBg => "res://Rosmontis/scenes/RosmontisSelectBg.tscn";
+    public override string CustomCharacterSelectBg => "res://Rosmontisa/scenes/RosmontisSelectBg.tscn";
     // 人物选择图标。
-    public override string CustomCharacterSelectIconPath => "res://Rosmontis/images/icon/char_select_rosmontis.png";
+    public override string CustomCharacterSelectIconPath => "res://Rosmontisa/images/icon/char_select_rosmontis.png";
     // 人物选择图标-锁定状态。
-    public override string CustomCharacterSelectLockedIconPath => "res://Rosmontis/images/icon/char_select_rosmontis_locked.png";
+    public override string CustomCharacterSelectLockedIconPath => "res://Rosmontisa/images/icon/char_select_rosmontis_locked.png";
     // 过渡音效。这个不能删。
     public override string CharacterTransitionSfx => "event:/sfx/ui/wipe_ironclad";
 
@@ -61,7 +61,8 @@ public class Rosmontis : PlaceholderCharacterModel
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
         ModelDb.Card<Defend>(),
-        ModelDb.Card<Fulfill>()
+        ModelDb.Card<Fulfill>(),
+        ModelDb.Card<Dying>()
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics => [

@@ -6,9 +6,9 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.TestSupport;
-using Rosmontis.Scripts.Powers;
+using Rosmontisa.Scripts.Powers;
 
-namespace Rosmontis.Scripts.Effects;
+namespace Rosmontisa.Scripts.Effects;
 
 public static class DiscreteVfxDriver
 {
@@ -258,7 +258,7 @@ public sealed partial class NDiscreteVfx : Node2D
         {
             return _shader;
         }
-        _shader = GD.Load<Shader>("res://Rosmontis/shaders/discrete_dissolve.gdshader");
+        _shader = GD.Load<Shader>("res://Rosmontisa/shaders/discrete_dissolve.gdshader");
         return _shader;
     }
 

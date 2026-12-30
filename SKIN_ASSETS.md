@@ -72,9 +72,9 @@ SetupAnimationState(controller, "Idle", "Die", false, null, false, "Attack", fal
 在 Godot 4.5.1 mono 里直接打开：
 
 ```
-res://Rosmontis/scenes/rosmon_default_model.tscn
-res://Rosmontis/scenes/rosmon_epoque_17_model.tscn
-res://Rosmontis/scenes/rosmon_sale_16_model.tscn
+res://Rosmontisa/scenes/rosmon_default_model.tscn
+res://Rosmontisa/scenes/rosmon_epoque_17_model.tscn
+res://Rosmontisa/scenes/rosmon_sale_16_model.tscn
 ```
 
 篝火/商店对应 `_rest.tscn` / `_merchant.tscn`。
@@ -96,4 +96,4 @@ python scripts/spine_forge.py validate --project D:/SlayTheSpireMod2/Rosmontis -
 ## 基础占位素材（来自 Reed，待手动替换）
 
 `Rosmontis/images/char/default/`、`Rosmontis/images/{bg,icon,orb}/`、`Rosmontis/scenes/Rosmontis{Model,Rest,Merchant,Energy,Icon,SelectBg}.tscn`、
-`Rosmontis/images/icon/*_rosmontis.png` 均是从 Reed 复制的占位素材（路径已改为 `res://Rosmontis/...`，Reed 字样已改名为 rosmontis / char_391_rosmon）。
+`Rosmontis/images/icon/*_rosmontis.png` 均是从 Reed 复制的占位素材（路径已改为 `res://Rosmontisa/...`，Reed 字样已改名为 rosmontis / char_391_rosmon）。

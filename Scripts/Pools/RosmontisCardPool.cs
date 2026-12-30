@@ -3,15 +3,15 @@ using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Entities.Cards;
 
-namespace Rosmontis.Scripts.Pools;
+namespace Rosmontisa.Scripts.Pools;
 
 public class RosmontisCardPool : CustomCardPoolModel
 {
     public override string Title => "Rosmontis";
 
-    public override string? BigEnergyIconPath => "res://Rosmontis/images/icon/energybg_rosmontis.png";
+    public override string? BigEnergyIconPath => "res://Rosmontisa/images/icon/energybg_rosmontis.png";
 
-    public override string? TextEnergyIconPath => "res://Rosmontis/images/icon/energy_icon_rosmontis.png";
+    public override string? TextEnergyIconPath => "res://Rosmontisa/images/icon/energy_icon_rosmontis.png";
 
     public override Color DeckEntryCardColor => new(0.67f, 0.56f, 0.32f);
 
@@ -23,12 +23,12 @@ public class RosmontisCardPool : CustomCardPoolModel
     {
         if (card.Type == CardType.Attack)
         {
-            return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontis/images/bg/cardbg_attack.png");
+            return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontisa/images/bg/cardbg_attack.png");
         }
         else if (card.Type == CardType.Power)
         {
-            return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontis/images/bg/cardbg_power.png");
+            return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontisa/images/bg/cardbg_power.png");
         }
-        return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontis/images/bg/cardbg_skill.png");
+        return PreloadManager.Cache.GetAsset<Texture2D>("res://Rosmontisa/images/bg/cardbg_skill.png");
     }
 }

@@ -1,7 +1,7 @@
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 
-namespace Rosmontis.Scripts.Hand;
+namespace Rosmontisa.Scripts.Hand;
 
 /// <summary>
 /// 手牌位置判定工具。顺序一律以手牌堆 <c>CardPile.Cards</c> 为准：下标 0 = 最左，末尾 = 最右。

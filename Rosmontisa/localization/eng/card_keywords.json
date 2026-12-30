@@ -1,0 +1,10 @@
+{
+    "ROSMONTISA-TODO.title": "",
+    "ROSMONTISA-TODO.description": "",
+
+    "ROSMONTISA-FRONT.title": "Front",
+    "ROSMONTISA-FRONT.description": "Move to the top of its pile (leftmost if in your hand).",
+
+    "ROSMONTISA-BACK.title": "Back",
+    "ROSMONTISA-BACK.description": "Move to the bottom of its pile (rightmost if in your hand)."
+}

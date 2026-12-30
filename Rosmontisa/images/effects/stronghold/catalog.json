@@ -1,0 +1,76 @@
+{
+  "rosmon_attack_a_hit_01": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_attack_a_hit_01.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_attack_a_hit_01_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 26,
+    "particle_systems": 15,
+    "trails": 1,
+    "textures": 14,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_02_range": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_02_range.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_02_range_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 40,
+    "particle_systems": 21,
+    "trails": 2,
+    "textures": 20,
+    "meshes": 3,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 5,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_02_range_02": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_02_range_02.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_02_range_02_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 10,
+    "particle_systems": 6,
+    "trails": 0,
+    "textures": 10,
+    "meshes": 3,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 5,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dd8fkbbf3p4q2"
+path="res://.godot/imported/build_char_391_rosmon_sale_16.skel-d3d9f3107b22127f9a085f7f8a4475e9.spskel"
+
+[deps]
+
+source_file="res://Rosmontisa/images/char/rosmon_sale_16/build/build_char_391_rosmon_sale_16.skel"
+dest_files=["res://.godot/imported/build_char_391_rosmon_sale_16.skel-d3d9f3107b22127f9a085f7f8a4475e9.spskel"]
+
+[params]
+

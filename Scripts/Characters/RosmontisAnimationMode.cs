@@ -2,7 +2,7 @@ using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 
-namespace Rosmontis.Scripts.Characters;
+namespace Rosmontisa.Scripts.Characters;
 
 internal static class RosmontisAnimationMode
 {

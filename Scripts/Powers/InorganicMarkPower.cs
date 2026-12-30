@@ -7,7 +7,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Rosmontis.Scripts.Powers;
+namespace Rosmontisa.Scripts.Powers;
 
 public class InorganicMarkPower : AbstractRosmontisPower
 {

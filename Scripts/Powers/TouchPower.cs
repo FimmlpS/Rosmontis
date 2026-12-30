@@ -1,4 +1,5 @@
 using BaseLib.Hooks;
+using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -8,10 +9,12 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 
-namespace Rosmontis.Scripts.Powers;
+namespace Rosmontisa.Scripts.Powers;
 
 public class TouchPower : AbstractRosmontisPower, IMaxHandSizeModifier
 {
+    public static readonly SpireField<PlayerCombatState, int> TotalTriggers = new(() => 0);
+
     public override PowerType Type => PowerType.Buff;
 
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -22,7 +25,6 @@ public class TouchPower : AbstractRosmontisPower, IMaxHandSizeModifier
     {
         return currentMaxHandSize + Math.Min(5, Amount);
     }
-
 
     public override Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
@@ -44,7 +46,15 @@ public class TouchPower : AbstractRosmontisPower, IMaxHandSizeModifier
             return;
         }
         _usedThisTurn++;
+        if (player.PlayerCombatState is { } combatState)
+        {
+            TotalTriggers[combatState] += 1;
+        }
         Flash();
+        if (Owner.GetPower<SensePower>() is { } sense)
+        {
+            card.EnergyCost.AddUntilPlayed(-sense.Amount);
+        }
         await CardPileCmd.Add(card, PileType.Hand.GetPile(player));
         CardCmd.ApplySingleTurnRetain(card);
     }

@@ -1,9 +1,9 @@
 using System.Reflection;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using Rosmontis.Scripts.Hand;
+using Rosmontisa.Scripts.Hand;
 
-namespace Rosmontis.Scripts.Patches;
+namespace Rosmontisa.Scripts.Patches;
 
 /// <summary>手牌堆增删/内容变化后请求一次视觉顺序同步。</summary>
 [HarmonyPatch]

@@ -1,6 +1,6 @@
 using BaseLib.Abstracts;
 
-namespace Rosmontis.Scripts.Pools;
+namespace Rosmontisa.Scripts.Pools;
 
 public class RosmontisRelicPool : CustomRelicPoolModel
 {

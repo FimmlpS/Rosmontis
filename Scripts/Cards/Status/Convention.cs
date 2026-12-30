@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 
-namespace Rosmontis.Scripts.Cards.Status;
+namespace Rosmontisa.Scripts.Cards.Status;
 
 [Pool(typeof(StatusCardPool))]
 public class Convention : AbstractRosmontisCard
@@ -24,6 +24,11 @@ public class Convention : AbstractRosmontisCard
     ];
 
     public Convention() : base(-1, CardType.Status, CardRarity.Status, TargetType.None){}
+
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Cards.UpgradeValueBy(1);
+    }
 
     public override async Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {

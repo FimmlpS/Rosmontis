@@ -66,6 +66,23 @@ const BUCKET_Z := [0, -1600, -800, 800, 1600]
 ## relative z must stay <= 8 to remain below the UI. Values above the clamp keep
 ## their authored order through sibling/tree order (equal z draws in tree order).
 @export var z_max_relative := 9999
+## Comma-separated descriptor node names to draw in front of the character
+## (small bling particles). They get z=1 (above the model, still below UI via
+## the aura's absolute-z clamp); all other items keep their authored order.
+@export var front_nodes := ""
+## Wait the root FxDelay node's `_delayTime` before the effect starts (official
+## prefab behaviour). Set to false for looped/repeated fragments.
+@export var honor_fx_delay := true
+## Comma-separated particle node names whose screen-space quads are clipped at
+## the effect root's ground line (2D project: the 3D ground used to hide the
+## lower end of falling light trails).
+@export var clip_ground_nodes := ""
+@export var clip_ground_offset := 0.0
+
+var _front_names := {}
+var _clip_names := {}
+var _active_override := {}
+var _hidden_nodes := {}
 
 var desc := {}
 var asset_dir := ""
@@ -86,6 +103,54 @@ func _ready() -> void:
 	_load_runtime()
 	if descriptor_path != "":
 		load_descriptor(descriptor_path)
+	var delay := _root_fx_delay()
+	if honor_fx_delay and delay > 0.0:
+		visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		get_tree().create_timer(delay, true, false, true).timeout.connect(_on_start_delay_done)
+
+func _on_start_delay_done() -> void:
+	if not is_inside_tree():
+		return
+	visible = true
+	process_mode = Node.PROCESS_MODE_INHERIT
+
+## Official one-shot lifecycle: all non-looping systems are done and every
+## non-looping clip has ended. The spawner waits this, then `_delayToFinish`.
+func is_finished() -> bool:
+	for rec in particle_records:
+		var sys = rec["sys"]
+		if is_instance_valid(sys) and not sys.is_finished():
+			return false
+	for clip in clip_data:
+		if not bool(clip["loop"]) and time < float(clip["start"]) + float(clip["length"]):
+			return false
+	return true
+
+## Root ParticleEffect `_delayToFinish`: linger before the effect is released.
+func get_delay_to_finish() -> float:
+	var list: Array = desc.get("nodes", [])
+	if list.is_empty():
+		return 0.0
+	var root_i := int(desc.get("root", 0)) if desc.get("root") != null else 0
+	root_i = clampi(root_i, 0, list.size() - 1)
+	for b in (list[root_i] as Dictionary).get("behaviours", []):
+		if b is Dictionary and str(b.get("class", "")) in ["ParticleEffect", "EmptyEffect", "ProjectileEffect"]:
+			return maxf(0.0, float((b.get("fields", {}) as Dictionary).get("_delayToFinish", 0.0)))
+	return 0.0
+
+## Root FxDelay behaviour: its `_delayTime` holds the effect before playing.
+func _root_fx_delay() -> float:
+	var list: Array = desc.get("nodes", [])
+	if list.is_empty():
+		return 0.0
+	var root_i := int(desc.get("root", 0)) if desc.get("root") != null else 0
+	if root_i < 0 or root_i >= list.size():
+		root_i = 0
+	for b in (list[root_i] as Dictionary).get("behaviours", []):
+		if b is Dictionary and str(b.get("class", "")) == "FxDelay":
+			return maxf(0.0, float((b.get("fields", {}) as Dictionary).get("_delayTime", 0.0)))
+	return 0.0
 
 ## Load the shaders / particle script from the player's own folder, so the
 ## installed module can live anywhere (the installer copies all of them).
@@ -301,34 +366,91 @@ func _parse_clips() -> void:
 			"tracks": tracks,
 		})
 
+## Unity AnimationCurve evaluation (Stronghold-Protocol render/vfx/curves.js):
+## cubic Hermite between keys with outSlope/inSlope; a null slope on either
+## side is stepped (holds the previous key); weighted keys use a cubic Bezier.
+func _is_num(v) -> bool:
+	return v is float or v is int
+
 func _sample_keys(keys: Array, t: float) -> float:
-	if keys.is_empty():
+	var n := keys.size()
+	if n == 0:
 		return 0.0
 	var first = keys[0]
 	if not (first is Array) or first.size() < 2:
 		return 0.0
-	if t <= float(first[0]):
+	if n == 1 or not (t > float(first[0])):
 		return float(first[1])
-	for i in range(1, keys.size()):
-		var a = keys[i - 1]
-		var b = keys[i]
-		if not (a is Array) or not (b is Array) or a.size() < 2 or b.size() < 2:
-			continue
-		var t0 := float(a[0])
-		var t1 := float(b[0])
-		if t <= t1:
-			if t1 <= t0:
-				return float(b[1])
-			return lerpf(float(a[1]), float(b[1]), (t - t0) / (t1 - t0))
-	var last = keys[keys.size() - 1]
-	return float(last[1]) if last is Array and last.size() >= 2 else 0.0
+	var last = keys[n - 1]
+	if not (last is Array) or last.size() < 2:
+		return 0.0
+	if t >= float(last[0]):
+		return float(last[1])
+	var lo := 0
+	var hi := n - 1
+	while hi - lo > 1:
+		var mid := (lo + hi) >> 1
+		if float(keys[mid][0]) <= t:
+			lo = mid
+		else:
+			hi = mid
+	var k0 = keys[lo]
+	var k1 = keys[hi]
+	if not (k0 is Array) or not (k1 is Array) or k0.size() < 2 or k1.size() < 2:
+		return float(first[1])
+	var dt := float(k1[0]) - float(k0[0])
+	if not (dt > 0.0):
+		return float(k1[1])
+	var out0 = k0[3] if k0.size() > 3 else null
+	var in1 = k1[2] if k1.size() > 2 else null
+	if not _is_num(out0) or not _is_num(in1):
+		return float(k0[1])
+	var out_w: bool = (k0.size() > 4 and (int(k0[4]) == 2 or int(k0[4]) == 3))
+	var in_w: bool = (k1.size() > 4 and (int(k1[4]) == 1 or int(k1[4]) == 3))
+	if out_w or in_w:
+		var w0: float = float(k0[6]) if out_w and k0.size() > 6 and _is_num(k0[6]) else 1.0 / 3.0
+		var w1: float = float(k1[5]) if in_w and k1.size() > 5 and _is_num(k1[5]) else 1.0 / 3.0
+		var t0 := float(k0[0])
+		var t1 := float(k1[0])
+		var x1 := t0 + w0 * dt
+		var y1 := float(k0[1]) + w0 * dt * float(out0)
+		var x2 := t1 - w1 * dt
+		var y2 := float(k1[1]) - w1 * dt * float(in1)
+		var blo := 0.0
+		var bhi := 1.0
+		var u := (t - t0) / dt
+		for _i in 24:
+			var x := _bezier_at(t0, x1, x2, t1, u)
+			if absf(x - t) < 1e-6 * (absf(dt) + 1e-6):
+				break
+			if x < t:
+				blo = u
+			else:
+				bhi = u
+			u = (blo + bhi) * 0.5
+		return _bezier_at(float(k0[1]), y1, y2, float(k1[1]), u)
+	var s := (t - float(k0[0])) / dt
+	var s2 := s * s
+	var s3 := s2 * s
+	return (2.0 * s3 - 3.0 * s2 + 1.0) * float(k0[1]) \
+		+ (s3 - 2.0 * s2 + s) * float(out0) * dt \
+		+ (-2.0 * s3 + 3.0 * s2) * float(k1[1]) \
+		+ (s3 - s2) * float(in1) * dt
+
+func _bezier_at(p0: float, p1: float, p2: float, p3: float, u: float) -> float:
+	var v := 1.0 - u
+	return v * v * v * p0 + 3.0 * v * v * u * p1 + 3.0 * v * u * u * p2 + u * u * u * p3
 
 func _apply_clips() -> void:
-	if clip_data.is_empty():
-		return
+	if not clip_data.is_empty():
+		_apply_clip_data()
+	_apply_visibility()
+
+func _apply_clip_data() -> void:
 	var nlist: Array = desc.get("nodes", [])
 	for i in local_now.size():
 		local_now[i] = base_local[i]
+	_active_override.clear()
 	for clip in clip_data:
 		var length: float = clip["length"]
 		var start: float = clip["start"]
@@ -347,6 +469,9 @@ func _apply_clips() -> void:
 			var props: Dictionary = tracks[nid]
 			for prop in props:
 				var v := _sample_keys(props[prop], t)
+				if str(prop) == "m_IsActive":
+					_active_override[n] = v > 0.5
+					continue
 				if str(prop).begins_with("material."):
 					_apply_mat(n, str(prop), v)
 					continue
@@ -394,6 +519,33 @@ func _apply_clips() -> void:
 		if sys == null or not is_instance_valid(sys):
 			continue
 		sys.set_node_transform(world[nid])
+
+## Applies authored node active flags and the clips' `m_IsActive` tracks to
+## every renderer (the mesh/particle/trail nodes are siblings of the transform
+## tree, so visibility is resolved per node id + ancestor chain).
+func _apply_visibility() -> void:
+	var nlist: Array = desc.get("nodes", [])
+	_hidden_nodes.clear()
+	for i in nodes.size():
+		if i >= nlist.size():
+			break
+		var ndict: Dictionary = nlist[i]
+		var pv = ndict.get("parent", -1)
+		var pi: int = int(pv) if pv != null else -1
+		var active: bool = bool(ndict.get("active", true))
+		if _active_override.has(i):
+			active = bool(_active_override[i])
+		if not active or (pi >= 0 and _hidden_nodes.has(pi)):
+			_hidden_nodes[i] = true
+		nodes[i].visible = not _hidden_nodes.has(i)
+	for rec in mesh_records:
+		var mi = rec["mi"]
+		if is_instance_valid(mi):
+			mi.visible = not _hidden_nodes.has(int(rec["node"]))
+	for rec in particle_records:
+		var sys = rec["sys"]
+		if is_instance_valid(sys):
+			sys.visible = not _hidden_nodes.has(int(rec["node"]))
 
 func _register_mat(nid: int, m: Dictionary, mat: Material, particle: bool) -> void:
 	if nid < 0 or not (mat is ShaderMaterial):
@@ -443,7 +595,7 @@ func _apply_mat(nid: int, prop: String, v: float) -> void:
 				"b": c.b = v
 				"a": c.a = v
 			rec["color"] = c
-			if bool(rec["disturb"]):
+			if bool(rec.get("main_color", false)):
 				mat.set_shader_parameter("main_color", c)
 			else:
 				mat.set_shader_parameter("tint", c)
@@ -568,18 +720,26 @@ func _z(order: int) -> int:
 
 ## Applies the bucket to a CanvasItem created by this player and remembers its
 ## authored order, so a later set_depth_bucket() can re-sort a live effect.
-func _z_apply(item: CanvasItem, order: int) -> void:
+func _is_front_node(n: Dictionary) -> bool:
+	if front_nodes == "":
+		return false
+	if _front_names.is_empty():
+		for part in front_nodes.split(","):
+			_front_names[part.strip_edges()] = true
+	return _front_names.has(str(n.get("name", "")))
+
+func _z_apply(item: CanvasItem, order: int, is_front := false) -> void:
 	if item == null:
 		return
-	z_items.append({"item": item, "order": order})
-	item.z_index = _z(order)
+	z_items.append({"item": item, "order": order, "front": is_front})
+	item.z_index = 1 if is_front else _z(order)
 
 func set_depth_bucket(bucket: int) -> void:
 	depth_bucket = clampi(bucket, 0, BUCKET_Z.size() - 1)
 	for rec in z_items:
 		var item = rec["item"]
 		if is_instance_valid(item):
-			item.z_index = _z(int(rec["order"]))
+			item.z_index = 1 if bool(rec.get("front", false)) else _z(int(rec["order"]))
 
 func _blend(mat: Dictionary) -> String:
 	var passes: Array = mat.get("passes", [])
@@ -927,7 +1087,7 @@ func _add_mesh(n: Dictionary, xf: Transform3D) -> void:
 	var mesh_mat := _mat(m)
 	mi.material = mesh_mat
 	_register_mat(int(n.get("id", -1)), m, mesh_mat, false)
-	_z_apply(mi, int(r.get("m_SortingOrder", 0)))
+	_z_apply(mi, int(r.get("m_SortingOrder", 0)), _is_front_node(n))
 	add_child(mi)
 	if int(n.get("id", -1)) >= 0:
 		mesh_records.append({
@@ -990,13 +1150,21 @@ func _add_particles(n: Dictionary, xf: Transform3D) -> void:
 		var sm_name := str(shape0["m_Mesh"].get("mesh", ""))
 		if sm_name != "":
 			shape_md = _load_mesh_json(_asset_dir() + "mesh/" + sm_name + ".json")
+	var is_front := _is_front_node(n)
 	var sys = particle_script.new()
 	sys.setup(ps, pr, tex, PackedVector2Array(), s0,
-		_z(int(pr.get("m_SortingOrder", 0))), pmat, rmode, md,
+		1 if is_front else _z(int(pr.get("m_SortingOrder", 0))), pmat, rmode, md,
 		xf, unit_scale, cam_depth, shape_md, force_world_particles)
+	sys.front_particles = is_front
 	sys.position = origin0
-	_z_apply(sys, int(pr.get("m_SortingOrder", 0)))
+	_z_apply(sys, int(pr.get("m_SortingOrder", 0)), is_front)
 	add_child(sys)
+	if clip_ground_nodes != "":
+		if _clip_names.is_empty():
+			for part in clip_ground_nodes.split(","):
+				_clip_names[part.strip_edges()] = true
+		if _clip_names.has(str(n.get("name", ""))):
+			sys.clip_canvas_y = global_position.y + clip_ground_offset
 	particle_records.append({"sys": sys, "node": int(n.get("id", -1)), "base": xf})
 
 func _curve(keys) -> Curve:
@@ -1028,7 +1196,7 @@ func _add_trail(n: Dictionary, xf: Transform3D) -> void:
 	var mi := MeshInstance2D.new()
 	mi.material = _mat(m)
 	_register_mat(int(n.get("id", -1)), m, mi.material, false)
-	_z_apply(mi, int(trd.get("m_SortingOrder", 0)))
+	_z_apply(mi, int(trd.get("m_SortingOrder", 0)), _is_front_node(n))
 	add_child(mi)
 	var rec := {
 		"mi": mi, "node": int(n.get("id", -1)), "base": xf,
@@ -1057,7 +1225,7 @@ func _add_line(n: Dictionary, xf: Transform3D) -> void:
 	var mi := MeshInstance2D.new()
 	mi.material = _mat(m)
 	_register_mat(int(n.get("id", -1)), m, mi.material, false)
-	_z_apply(mi, int(lrd.get("m_SortingOrder", 0)))
+	_z_apply(mi, int(lrd.get("m_SortingOrder", 0)), _is_front_node(n))
 	add_child(mi)
 	var rec := {
 		"mi": mi, "node": int(n.get("id", -1)), "base": xf,
@@ -1083,6 +1251,9 @@ func _update_ribbons(delta: float) -> void:
 		if not is_instance_valid(mi):
 			continue
 		var nid := int(rec["node"])
+		if _hidden_nodes.has(nid):
+			mi.visible = false
+			continue
 		var xf: Transform3D = world[nid] if nid >= 0 and nid < world.size() else rec["base"]
 		if rec["kind"] == "line":
 			_build_line(rec, xf)

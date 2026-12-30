@@ -2,17 +2,23 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using Rosmontis.Scripts.Order;
-using Rosmontis.Scripts.Pools;
+using Rosmontisa.Scripts.Enums;
+using Rosmontisa.Scripts.Order;
+using Rosmontisa.Scripts.Pools;
 
-namespace Rosmontis.Scripts.Cards.Skill;
+namespace Rosmontisa.Scripts.Cards.Skill;
 
 [Pool(typeof(RosmontisCardPool))]
 public class NewStory : AbstractRosmontisCard
 {
     protected override HashSet<CardTag> CanonicalTags => [
         CardTag.Defend
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromKeyword(RosmontisKeywords.Front)
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [

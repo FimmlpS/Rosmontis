@@ -1,0 +1,13 @@
+{
+    "ROSMONTISA-TODO.title": "",
+    "ROSMONTISA-TODO.description": "",
+
+    "ROSMONTISA-FRONT.title": "前置",
+    "ROSMONTISA-FRONT.description": "移动到所在牌堆的最上方（手牌为最左侧）。",
+
+    "ROSMONTISA-BACK.title": "后置",
+    "ROSMONTISA-BACK.description": "移动到所在牌堆的最下方（手牌为最右侧）。",
+
+    "ROSMONTISA-LEFT.title": "左侧（的牌）",
+    "ROSMONTISA-LEFT.description": "左手边的任意一张牌。"
+}

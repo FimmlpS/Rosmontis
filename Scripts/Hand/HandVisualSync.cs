@@ -3,10 +3,10 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards.Holders;
 using MegaCrit.Sts2.Core.Nodes.Combat;
-using Rosmontis.Scripts.Order;
-using RosmontisCharacter = Rosmontis.Scripts.Characters.Rosmontis;
+using Rosmontisa.Scripts.Order;
+using RosmontisCharacter = Rosmontisa.Scripts.Characters.Rosmontis;
 
-namespace Rosmontis.Scripts.Hand;
+namespace Rosmontisa.Scripts.Hand;
 
 /// <summary>
 /// 让手牌的<b>画面顺序</b>（<c>NPlayerHand.CardHolderContainer</c> 的子节点顺序）与

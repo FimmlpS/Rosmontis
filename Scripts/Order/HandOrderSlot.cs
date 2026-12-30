@@ -2,13 +2,13 @@ using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Helpers;
 
-namespace Rosmontis.Scripts.Order;
+namespace Rosmontisa.Scripts.Order;
 
 /// <summary>
 /// 手牌前置/后置选择时预留在手牌一侧的空位框（虚线圆角卡框 + 槽位序号）。
 /// 坐标与 <see cref="MegaCrit.Sts2.Core.Nodes.Cards.Holders.NHandCardHolder"/> 一致：原点在卡牌中心。
 /// </summary>
-internal sealed partial class HandOrderSlot : Control
+internal sealed partial class HandOrderSlot : Node2D
 {
     private const string KreonBoldPath = "res://themes/kreon_bold_shared.tres";
 
@@ -20,8 +20,6 @@ internal sealed partial class HandOrderSlot : Control
     private const float CornerRadius = 24f;
     private const int CornerSteps = 7;
 
-    private static Font? _font;
-
     public int SlotNumber { get; set; }
 
     public bool IsActive { get; private set; }
@@ -30,8 +28,7 @@ internal sealed partial class HandOrderSlot : Control
 
     public HandOrderSlot()
     {
-        MouseFilter = MouseFilterEnum.Ignore;
-        ZIndex = -1; // 画在手牌下方，避免压住悬停留白/卡面
+        ZIndex = 0;
         ZAsRelative = true;
         SetProcess(false);
     }
@@ -74,18 +71,18 @@ internal sealed partial class HandOrderSlot : Control
         DrawColoredPolygon(rounded, fill);
         DrawDashedRoundedRect(rounded, outline, outlineWidth, IsActive ? 16f : 14f, IsActive ? 10f : 9f);
 
-        _font ??= PreloadManager.Cache.GetAsset<Font>(KreonBoldPath);
-        if (_font == null)
+        Font? font = PreloadManager.Cache.GetAsset<Font>(KreonBoldPath);
+        if (font == null || !GodotObject.IsInstanceValid(font))
         {
             return;
         }
         string text = SlotNumber.ToString();
         const int fontSize = 64;
-        Vector2 size = _font.GetStringSize(text, HorizontalAlignment.Left, -1, fontSize);
+        Vector2 size = font.GetStringSize(text, HorizontalAlignment.Left, -1, fontSize);
         Vector2 baseline = new(-size.X * 0.5f, size.Y * 0.5f - 12f);
         Color textColor = IsActive ? new Color(StsColors.gold, 0.95f) : new Color(StsColors.cream, 0.45f);
-        DrawStringOutline(_font, baseline, text, HorizontalAlignment.Left, -1, fontSize, 10, new Color(0f, 0f, 0f, 0.45f));
-        DrawString(_font, baseline, text, HorizontalAlignment.Left, -1, fontSize, textColor);
+        DrawStringOutline(font, baseline, text, HorizontalAlignment.Left, -1, fontSize, 10, new Color(0f, 0f, 0f, 0.45f));
+        DrawString(font, baseline, text, HorizontalAlignment.Left, -1, fontSize, textColor);
     }
 
     private static Vector2[] BuildRoundedRect(Rect2 rect, float radius, int steps)
@@ -109,7 +106,19 @@ internal sealed partial class HandOrderSlot : Control
         Arc(new Vector2(x1 - radius, y0 + radius), 270f, 360f);
         Arc(new Vector2(x1 - radius, y1 - radius), 0f, 90f);
         Arc(new Vector2(x0 + radius, y1 - radius), 90f, 180f);
-        return points.ToArray();
+        List<Vector2> unique = [];
+        foreach (Vector2 point in points)
+        {
+            if (unique.Count == 0 || unique[^1].DistanceSquaredTo(point) > 0.0001f)
+            {
+                unique.Add(point);
+            }
+        }
+        if (unique.Count > 1 && unique[0].DistanceSquaredTo(unique[^1]) <= 0.0001f)
+        {
+            unique.RemoveAt(unique.Count - 1);
+        }
+        return unique.ToArray();
     }
 
     private void DrawDashedRoundedRect(Vector2[] path, Color color, float width, float dash, float gap)

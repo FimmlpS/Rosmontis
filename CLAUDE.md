@@ -29,7 +29,7 @@
 - **入口/配置**：`Scripts/Entry.cs`（Harmony id `sts2.fimmlps.rosmontis`，注册 `RosmontisModConfig` 与皮肤场景转换）、`Scripts/RosmontisModConfig.cs`
 - **角色**：`Scripts/Characters/Rosmontis.cs`（`PlaceholderCharacterModel`；`StartingHp=70`、占位起始卡组 = 4× StrikeIronclad + 4× DefendIronclad、占位遗物 = BurningBlood；`SetupCustomAnimationStates` 用 `Idle/Die/Attack/Skill_2`）
 - **池**：`Scripts/Pools/Rosmontis{Card,Relic,Potion}Pool.cs`（空池占位；卡池引用 `images/icon/energy*_rosmontis.png` 与 `images/bg/cardbg_*.png`）
-- **卡牌**：`Scripts/Cards/AbstractRosmontisCard.cs`（照 Reed：`PortraitPath = res://Rosmontis/images/cards/{去掉 rosmontis- 前缀的小写 Id.Entry}.png`）；已实现 `Cards/Attack/Attack.cs`（本地化 key `ROSMONTIS-ATTACK`，1 费 6→9 伤害）与 `Cards/Skill/Defend.cs`（`ROSMONTIS-DEFEND`，1 费 5→8 格挡），均已挂 `[Pool(typeof(RosmontisCardPool))]`，并替换 `Rosmontis.StartingDeck`（4 张 Attack + 4 张 Defend）；`attack.png` 目前是从 Reed `strike.png` 复制的占位图
+- **卡牌**：`Scripts/Cards/AbstractRosmontisCard.cs`（照 Reed：`PortraitPath = res://Rosmontisa/images/cards/{去掉 rosmontis- 前缀的小写 Id.Entry}.png`）；已实现 `Cards/Attack/Attack.cs`（本地化 key `ROSMONTIS-ATTACK`，1 费 6→9 伤害）与 `Cards/Skill/Defend.cs`（`ROSMONTIS-DEFEND`，1 费 5→8 格挡），均已挂 `[Pool(typeof(RosmontisCardPool))]`，并替换 `Rosmontis.StartingDeck`（4 张 Attack + 4 张 Defend）；`attack.png` 目前是从 Reed `strike.png` 复制的占位图
 - **皮肤系统**：`Scripts/Skins/RosmontisSkins.cs`（Default/Epoque/Sale）、`RosmontisSkinSelector.cs`、`Scripts/Patches/RosmontisSkinSelectorPatch.cs`
   - 选择器**只在选中迷迭香后**才构建预览（修复 Reed 在 `_Ready` 无条件 BuildPreview 导致其他职业 SL 时加载皮肤 `.tres` 报 invalid UID / Asset not cached 的 BUG）
 - **迷迭香三套皮肤**（`char_391_rosmon`，spine_forge 1.3.0，已全部 `SPINE_FORGE_OK`）：
@@ -49,7 +49,7 @@
 
 ## 约定
 
-- `Scripts/` 放 C# 源码，不进 pck；`Rosmontis/` 是运行期资源根，代码里写 `res://Rosmontis/...`
+- `Scripts/` 放 C# 源码，不进 pck；`Rosmontis/` 是运行期资源根，代码里写 `res://Rosmontisa/...`
 - ModId == 工程名 == 清单文件名 == `Rosmontis/` 资源目录名；其余 ID 生成规则见指南 §3.2
 - 回复用中文；注释保持精简
 - 构建：日常 `dotnet build -v q -nologo`；改引用/加文件后 `dotnet build -t:Rebuild -v q -nologo`

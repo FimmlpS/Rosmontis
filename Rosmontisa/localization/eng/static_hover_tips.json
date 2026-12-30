@@ -1,0 +1,11 @@
+{
+    "ROSMONTISA-SKIN.title": "Select Skin",
+    "ROSMONTISA-SKIN.name.0": "Default",
+    "ROSMONTISA-SKIN.name.1": "Embrace the New Life",
+    "ROSMONTISA-SKIN.name.2": "Light Dream",
+
+    "ROSMONTISA-ORDER-FRONT.title": "Choose {Amount} card(s) to move to the front",
+    "ROSMONTISA-ORDER-BACK.title": "Choose {Amount} card(s) to move to the back",
+    "ROSMONTISA-ORDER-BACK-REPEAT.title": "Choose {Amount} card(s) to move to the back; repeat until you choose the same card as last time",
+    "ROSMONTISA-LOST_MARK_MODIFIER.text": "Lost: Deal {Damage:diff()} damage."
+}

@@ -5,31 +5,31 @@ using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
-namespace Rosmontis.Scripts.Skins;
+namespace Rosmontisa.Scripts.Skins;
 
 /// <summary>一套皮肤：key、本地化键，以及战斗 / 篝火 / 商店三个场景。</summary>
 public sealed record RosmontisSkin(int Index, string Key, string NameKey, string ModelPath, string RestPath, string MerchantPath);
 
 /// <summary>
 /// 皮肤表 + 当前选择。顺序：默认、拥抱新生、轻盈一梦。
-/// 选择结果存在 <see cref="RosmontisModConfig.SkinIndex"/>（mod_configs/Rosmontis.cfg），
+/// 选择结果存在 <see cref="RosmontisModConfig.SkinIndex"/>（mod_configs/Rosmontisa.cfg），
 /// 因此重开游戏、SL 读档都不会丢。
 /// </summary>
 public static class RosmontisSkins
 {
     public static readonly IReadOnlyList<RosmontisSkin> All = [
-        new(0, "Default", "ROSMONTIS-SKIN.name.0",
-            "res://Rosmontis/scenes/rosmon_default_model.tscn",
-            "res://Rosmontis/scenes/rosmon_default_rest.tscn",
-            "res://Rosmontis/scenes/rosmon_default_merchant.tscn"),
-        new(1, "Epoque", "ROSMONTIS-SKIN.name.1",
-            "res://Rosmontis/scenes/rosmon_epoque_17_model.tscn",
-            "res://Rosmontis/scenes/rosmon_epoque_17_rest.tscn",
-            "res://Rosmontis/scenes/rosmon_epoque_17_merchant.tscn"),
-        new(2, "Sale", "ROSMONTIS-SKIN.name.2",
-            "res://Rosmontis/scenes/rosmon_sale_16_model.tscn",
-            "res://Rosmontis/scenes/rosmon_sale_16_rest.tscn",
-            "res://Rosmontis/scenes/rosmon_sale_16_merchant.tscn"),
+        new(0, "Default", "ROSMONTISA-SKIN.name.0",
+            "res://Rosmontisa/scenes/rosmon_default_model.tscn",
+            "res://Rosmontisa/scenes/rosmon_default_rest.tscn",
+            "res://Rosmontisa/scenes/rosmon_default_merchant.tscn"),
+        new(1, "Epoque", "ROSMONTISA-SKIN.name.1",
+            "res://Rosmontisa/scenes/rosmon_epoque_17_model.tscn",
+            "res://Rosmontisa/scenes/rosmon_epoque_17_rest.tscn",
+            "res://Rosmontisa/scenes/rosmon_epoque_17_merchant.tscn"),
+        new(2, "Sale", "ROSMONTISA-SKIN.name.2",
+            "res://Rosmontisa/scenes/rosmon_sale_16_model.tscn",
+            "res://Rosmontisa/scenes/rosmon_sale_16_rest.tscn",
+            "res://Rosmontisa/scenes/rosmon_sale_16_merchant.tscn"),
     ];
 
     /// <summary>当前皮肤索引（越界一律退回默认；写入会顺手落盘）。</summary>

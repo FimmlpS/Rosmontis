@@ -1,8 +1,0 @@
-[gd_resource type="SpineSkeletonDataResource" load_steps=3 format=3]
-
-[ext_resource type="SpineAtlasResource" path="res://Rosmontis/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.atlas" id="1_atlas"]
-[ext_resource type="SpineSkeletonFileResource" path="res://Rosmontis/images/char/rosmon_epoque_17/front/char_391_rosmon_epoque_17.skel" id="2_skel"]
-
-[resource]
-atlas_res = ExtResource("1_atlas")
-skeleton_file_res = ExtResource("2_skel")

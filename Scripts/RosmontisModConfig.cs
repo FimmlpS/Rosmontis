@@ -1,9 +1,9 @@
 using BaseLib.Config;
 
-namespace Rosmontis.Scripts;
+namespace Rosmontisa.Scripts;
 
 /// <summary>
-/// Rosmontis 的 mod 配置。配置落在 mod_configs/Rosmontis.cfg（文件名取命名空间根 Rosmontis）。
+/// Rosmontis 的 mod 配置。配置落在 mod_configs/Rosmontisa.cfg（文件名取命名空间根 Rosmontis）。
 /// </summary>
 public class RosmontisModConfig : SimpleModConfig
 {

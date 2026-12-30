@@ -13,10 +13,10 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Runs;
-using Rosmontis.Scripts.Hand;
+using Rosmontisa.Scripts.Hand;
 using MegaCrit.Sts2.Core.TestSupport;
 
-namespace Rosmontis.Scripts.Order;
+namespace Rosmontisa.Scripts.Order;
 
 /// <summary>
 /// 「前置 / 后置」机制的对外入口：
@@ -32,8 +32,9 @@ namespace Rosmontis.Scripts.Order;
 /// </summary>
 public static class CardOrderCmd
 {
-    public const string FrontPromptKey = "ROSMONTIS-ORDER-FRONT.title";
-    public const string BackPromptKey = "ROSMONTIS-ORDER-BACK.title";
+    public const string FrontPromptKey = "ROSMONTISA-ORDER-FRONT.title";
+    public const string BackPromptKey = "ROSMONTISA-ORDER-BACK.title";
+    public const string RepeatBackPromptKey = "ROSMONTISA-ORDER-BACK-REPEAT.title";
 
     // ============ 直接移动（任何牌堆） ============
 
@@ -58,6 +59,102 @@ public static class CardOrderCmd
         PlayerChoiceContext? context, Player player, int count,
         Func<CardModel, bool>? filter = null, AbstractModel? source = null, LocString? prompt = null)
         => SelectAndOrder(context, player, PileType.Hand, count, OrderKind.Back, filter, source, prompt);
+
+    /// <summary>
+    /// 连续后置 1 张手牌，直至再次选到与上一次相同的牌（记忆深处）。
+    /// 本地单人用同一个选牌界面连续选择，中间不反复关闭/重开界面；其它情况回退为逐次调用 <see cref="BackFromHand"/>。
+    /// </summary>
+    public static Task<IReadOnlyList<CardModel>> BackFromHandUntilRepeat(
+        PlayerChoiceContext? context, Player player,
+        Func<CardModel, bool>? filter = null, AbstractModel? source = null, LocString? prompt = null)
+        => RepeatFromHandUntilSame(context, player, OrderKind.Back, filter, source, prompt);
+
+    private static async Task<IReadOnlyList<CardModel>> RepeatFromHandUntilSame(
+        PlayerChoiceContext? context, Player player, OrderKind kind,
+        Func<CardModel, bool>? filter, AbstractModel? source, LocString? prompt)
+    {
+        if (player.PlayerCombatState is not { } combatState || CombatManager.Instance.IsOverOrEnding)
+        {
+            return Array.Empty<CardModel>();
+        }
+        CardPile pile = combatState.Hand;
+        List<CardModel> eligible = filter == null ? pile.Cards.ToList() : pile.Cards.Where(filter).ToList();
+        if (eligible.Count == 0)
+        {
+            return Array.Empty<CardModel>();
+        }
+        if (eligible.Count == 1)
+        {
+            CardModel only = eligible[0];
+            CardOrder.MoveWithinPile(pile, [only], kind);
+            return [only];
+        }
+        if (context == null || context is ThrowingPlayerChoiceContext)
+        {
+            CardModel auto = eligible[0];
+            CardOrder.MoveWithinPile(pile, [auto], kind);
+            return [auto];
+        }
+
+        bool canUseLocalContinuous =
+            ShouldSelectLocalCard(player)
+            && NPlayerHand.Instance != null
+            && RunManager.Instance.NetService.Type == NetGameType.Singleplayer
+            && RunManager.Instance.CardSelectorStack.GetSelector(player) == null;
+
+        if (!canUseLocalContinuous)
+        {
+            List<CardModel> movedAll = [];
+            CardModel? last = null;
+            while (!CombatManager.Instance.IsOverOrEnding)
+            {
+                IReadOnlyList<CardModel> moved = await SelectAndOrder(context, player, PileType.Hand, 1, kind, filter, source, prompt);
+                if (moved.Count == 0)
+                {
+                    break;
+                }
+                movedAll.AddRange(moved);
+                if (ReferenceEquals(moved[0], last))
+                {
+                    break;
+                }
+                last = moved[0];
+            }
+            return movedAll;
+        }
+
+        NPlayerHand? hand = NPlayerHand.Instance;
+        if (hand == null)
+        {
+            return Array.Empty<CardModel>();
+        }
+        hand.CancelAllCardPlay();
+        LocString effectivePrompt = prompt ?? RepeatBackPrompt();
+        uint? choiceId = null;
+        if (RunManager.Instance.CardSelectorStack.GetSelector(player) == null)
+        {
+            choiceId = RunManager.Instance.PlayerChoiceSynchronizer.ReserveChoiceId(player);
+            await context.SignalPlayerChoiceBegun(player, PlayerChoiceOptions.CancelPlayCardActions);
+        }
+        HandOrderSelectSession? session = HandOrderSelectSession.Start(hand, player, kind, 1, eligible, effectivePrompt, repeatUntilSame: true);
+        IReadOnlyList<CardModel> movedCards = session == null ? Array.Empty<CardModel>() : await session.Result;
+        if (choiceId.HasValue)
+        {
+            List<int> indexes = movedCards.Select(c => eligible.IndexOf(c)).Where(i => i >= 0).ToList();
+            RunManager.Instance.PlayerChoiceSynchronizer.SyncLocalChoice(
+                player, choiceId.Value, PlayerChoiceResult.FromIndexes(indexes));
+            await context.SignalPlayerChoiceEnded();
+        }
+        HandVisualSync.SyncNow(force: true);
+        return movedCards;
+    }
+
+    private static LocString RepeatBackPrompt()
+    {
+        LocString prompt = new("static_hover_tips", RepeatBackPromptKey);
+        prompt.Add("Amount", 1);
+        return prompt;
+    }
 
     // ============ 通用：指定牌堆 ============
 

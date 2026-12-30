@@ -1,9 +1,9 @@
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
-using Rosmontis.Scripts.Hand;
+using Rosmontisa.Scripts.Hand;
 
-namespace Rosmontis.Scripts.Order;
+namespace Rosmontisa.Scripts.Order;
 
 /// <summary>前置 / 后置：移动到所在牌堆的最上方 / 最下方（手牌的最左侧 / 最右侧）。</summary>
 public enum OrderKind

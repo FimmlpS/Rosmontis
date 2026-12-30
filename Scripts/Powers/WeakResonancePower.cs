@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
-namespace Rosmontis.Scripts.Powers;
+namespace Rosmontisa.Scripts.Powers;
 
 public class WeakResonancePower : AbstractRosmontisPower
 {

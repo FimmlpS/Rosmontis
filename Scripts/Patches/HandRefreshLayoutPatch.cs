@@ -1,8 +1,8 @@
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Combat;
-using Rosmontis.Scripts.Hand;
+using Rosmontisa.Scripts.Hand;
 
-namespace Rosmontis.Scripts.Patches;
+namespace Rosmontisa.Scripts.Patches;
 
 /// <summary>
 /// NPlayerHand.RefreshLayout 之后若不在同步流程中，就再排一次同步：

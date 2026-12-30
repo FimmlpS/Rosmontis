@@ -4,11 +4,11 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
-using Rosmontis.Scripts.Cards.Status;
-using Rosmontis.Scripts.Pools;
-using Rosmontis.Scripts.Powers;
+using Rosmontisa.Scripts.Cards.Status;
+using Rosmontisa.Scripts.Pools;
+using Rosmontisa.Scripts.Powers;
 
-namespace Rosmontis.Scripts.Relics;
+namespace Rosmontisa.Scripts.Relics;
 
 [Pool(typeof(RosmontisRelicPool))]
 public class Remember : AbstractRosmontisRelic

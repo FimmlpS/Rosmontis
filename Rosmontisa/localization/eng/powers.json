@@ -1,0 +1,78 @@
+{
+    "ROSMONTISA-TODO.title": "",
+    "ROSMONTISA-TODO.description": "",
+    "ROSMONTISA-TODO.smartDescription": "",
+
+
+    "ROSMONTISA-TOUCH_POWER.title": "Touch",
+    "ROSMONTISA-TOUCH_POWER.description": "Max hand size +1.\nThe first card each turn Exhausted by [gold]Ethereal[/gold] returns to your hand.",
+    "ROSMONTISA-TOUCH_POWER.smartDescription": "Max hand size +{Amount} (up to +5).\nThe first {Amount} cards each turn Exhausted by [gold]Ethereal[/gold] return to your hand.",    "ROSMONTISA-DISCRETE_POWER.title": "Discrete",
+    "ROSMONTISA-DISCRETE_POWER.description": "Each stack of Discrete increases attack damage this creature takes by 1%.\nImmediately gain 1 random Vector (once only).",
+    "ROSMONTISA-THOUGHT_TURBULENCE_POWER.title": "Thought Turbulence",
+    "ROSMONTISA-THOUGHT_TURBULENCE_POWER.description": "Whenever this creature deals or receives an attack, gain 1 stack of Discrete. Every 9 triggers, add an Aftershock+ to the source's hand.",
+    "ROSMONTISA-INORGANIC_POWER.title": "Inorganic",
+    "ROSMONTISA-INORGANIC_POWER.description": "Every 3 attacks this creature deals or receives, the next attack damage it takes is increased by 25%. Every 3 triggers, gain 1 Vulnerable.",
+    "ROSMONTISA-WITCHCRAFT_NIGHT_POWER.title": "Witchcraft Night",
+    "ROSMONTISA-WITCHCRAFT_NIGHT_POWER.description": "Every 3 attacks this creature deals or receives, lose 2 Strength this turn. Every 3 triggers, lose 2 Strength.",
+    "ROSMONTISA-WITCHCRAFT_NIGHT_STRENGTH_POWER.title": "Witchcraft Night - Strength Loss",
+    "ROSMONTISA-WITCHCRAFT_NIGHT_STRENGTH_POWER.description": "Lose {Amount} [gold]Strength[/gold] this turn.",
+    "ROSMONTISA-MIMICRY_POWER.title": "Mimicry",
+    "ROSMONTISA-MIMICRY_POWER.description": "Every 9 attacks this creature deals or receives, gain 2 Weak. Each trigger makes Weak reduce this creature's attack damage by an additional 5%.",
+    "ROSMONTISA-INORGANIC_MARK_POWER.title": "Inorganic Fracture",
+    "ROSMONTISA-INORGANIC_MARK_POWER.description": "The next attack damage taken is increased by 25%.",
+    "ROSMONTISA-INORGANIC_MARK_POWER.smartDescription": "The next attack damage taken is increased by {Amount}*25%.",
+    "ROSMONTISA-WEAK_RESONANCE_POWER.title": "Weak Resonance",
+    "ROSMONTISA-WEAK_RESONANCE_POWER.description": "Weak additionally reduces this creature's attack damage by 5%.",
+    "ROSMONTISA-WEAK_RESONANCE_POWER.smartDescription": "Weak additionally reduces this creature's attack damage by {Amount}*5%.",
+
+	"ROSMONTISA-HYPOCENTER_POWER.title": "Hypocenter",
+	"ROSMONTISA-HYPOCENTER_POWER.description": "At the start of your turn, add {Amount} [gold]Aftershock[/gold] to your hand.",
+
+	"ROSMONTISA-HAZY_POWER.title": "Hazy",
+	"ROSMONTISA-HAZY_POWER.description": "Whenever one of your [gold]Ethereal[/gold] cards is [gold]Exhausted[/gold], gain {Amount} [gold]Block[/gold].",
+
+	"ROSMONTISA-SEQUENCE_GAP_POWER.title": "Sequence Gap",
+	"ROSMONTISA-SEQUENCE_GAP_POWER.description": "For every 2 difference between a card's distance to the left and right ends of your hand, it deals {Amount} additional damage.",
+
+	"ROSMONTISA-CONVENTION_WEIGHT_POWER.title": "Weight of Convention",
+	"ROSMONTISA-CONVENTION_WEIGHT_POWER.description": "Whenever [gold]Convention[/gold] enters your hand, gain {Amount}{energyPrefix:energyIcons(1)}. If it is not your turn, gain it next turn instead.",
+
+	"ROSMONTISA-SENSE_POWER.title": "Sense",
+	"ROSMONTISA-SENSE_POWER.description": "Cards returned by [gold]Touch[/gold] cost {Amount} less {energyPrefix:energyIcons(1)} the next time they are played.",
+
+	"ROSMONTISA-FORGET_ME_NOT_POWER.title": "Forget-Me-Not",
+	"ROSMONTISA-FORGET_ME_NOT_POWER.description": "Your [gold]Convention[/gold] cards are upgraded this combat.",
+
+	"ROSMONTISA-EMOTION_SENSE_POWER.title": "Emotional Perception",
+    "ROSMONTISA-EMOTION_SENSE_STRENGTH_POWER.title": "Emotion Sense - Temporary Strength",
+    "ROSMONTISA-EMOTION_SENSE_STRENGTH_POWER.description": "Gain {Amount} [gold]Strength[/gold] this turn.",
+	"ROSMONTISA-EMOTION_SENSE_POWER.description": "Whenever you play an [gold]Attack[/gold], gain {Amount} [gold]Strength[/gold] until end of turn.",
+
+	"ROSMONTISA-THOUGHT_EXPANSION_POWER.title": "Thought Expansion",
+	"ROSMONTISA-THOUGHT_EXPANSION_POWER.description": "Whenever your [gold]Aftershock[/gold] deals damage, all enemies lose that much HP.",
+
+	"ROSMONTISA-HYPERSENSE_POWER.title": "Hypersense",
+	"ROSMONTISA-HYPERSENSE_POWER.description": "Your [gold]Colorless[/gold]/[gold]Status[/gold]/[gold]Curse[/gold] cards gain [gold]Ethereal[/gold].",
+
+	"ROSMONTISA-MIND_COLLAPSE_POWER.title": "Mind Collapse",
+	"ROSMONTISA-MIND_COLLAPSE_POWER.description": "While you have [gold]Weak[/gold] or [gold]Vulnerable[/gold], you deal 50% more damage with cards and gain 50% more [gold]Block[/gold].",
+
+	"ROSMONTISA-SHAPE_OF_MEMORY_POWER.title": "Shape of Memory",
+	"ROSMONTISA-SHAPE_OF_MEMORY_POWER.description": "At the start of your turn, look at the bottom {Amount} cards of your draw pile and choose 1 to put at the [gold]Front[/gold] of your hand.",
+	"ROSMONTISA-SHAPE_OF_MEMORY_POWER.selectionScreenPrompt": "Choose 1 card to put on the left of your hand.",
+
+	"ROSMONTISA-MIND_FIELD_POWER.title": "Mind Field",
+	"ROSMONTISA-MIND_FIELD_POWER.description": "For {Amount} turns, your [gold]Weak[/gold] and [gold]Frail[/gold] have no effect.",
+
+	"ROSMONTISA-CRITICALITY_POWER.title": "Criticality",
+	"ROSMONTISA-CRITICALITY_POWER.description": "Next turn, add {Amount} [gold]Aftershock[/gold] to your hand.",
+
+	"ROSMONTISA-AFTERSHOCK_REPLAY_POWER.title": "Nerve Block",
+	"ROSMONTISA-AFTERSHOCK_REPLAY_POWER.description": "Your [gold]Aftershock[/gold] gain [gold]Replay[/gold] {Amount} this turn.",
+
+	"ROSMONTISA-TEMPORARY_TOUCH_POWER.title": "Temporary Touch",
+	"ROSMONTISA-TEMPORARY_TOUCH_POWER.description": "At the end of the turn, lose {Amount} [gold]Touch[/gold].",
+
+    "ROSMONTISA-LOST_MARK_POWER.title": "Mark of the Lost",
+    "ROSMONTISA-LOST_MARK_POWER.description": "Your attack cards additionally deal {Amount} attack damage when played.\nIf the card does not target a single enemy, hit a random enemy instead."
+}
