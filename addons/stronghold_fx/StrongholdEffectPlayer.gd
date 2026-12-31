@@ -33,6 +33,12 @@ var fx_ram_mix: Shader
 var fx_ram_add: Shader
 var particle_script: Script
 
+static var _shared_runtime := {}
+static var _shared_desc := {}
+static var _shared_mesh := {}
+static var _shared_tex := {}
+static var _shared_tex_path := {}
+
 @export_file("*.json") var descriptor_path := ""
 ## Root of the installed effect assets (prefabs/, tex/, mesh/). Empty derives
 ## it from descriptor_path (its grandparent), so a module folder can move.
@@ -78,7 +84,13 @@ const BUCKET_Z := [0, -1600, -800, 800, 1600]
 ## lower end of falling light trails).
 @export var clip_ground_nodes := ""
 @export var clip_ground_offset := 0.0
+## Set before AddChild to prebuild an idle pool copy; call begin() when claimed.
+var prepared := false
+## For spares handed out unparented (AttackCommand adds them): start on next enter.
+var start_on_enter := false
 
+var _built := false
+var _delay_gen := 0
 var _front_names := {}
 var _clip_names := {}
 var _active_override := {}
@@ -91,6 +103,7 @@ var world: Array[Transform3D] = []
 var base_local: Array[Transform3D] = []
 var local_now: Array[Transform3D] = []
 var clip_data: Array = []
+var uv_tweeners: Array = []
 var anim_nodes := {}
 var mesh_records: Array = []
 var particle_records: Array = []
@@ -100,20 +113,92 @@ var z_items: Array = []
 var time := 0.0
 
 func _ready() -> void:
+	if _built:
+		return
+	_built = true
 	_load_runtime()
 	if descriptor_path != "":
 		load_descriptor(descriptor_path)
+	if prepared:
+		visible = false
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
+	if not start_on_enter:
+		_schedule_delay()
+
+func _enter_tree() -> void:
+	if not start_on_enter or not is_inside_tree():
+		return
+	start_on_enter = false
+	prepared = false
+	_schedule_delay()
+	call_deferred("refresh_ground_clip")
+
+func _schedule_delay() -> void:
+	_delay_gen += 1
+	var gen := _delay_gen
 	var delay := _root_fx_delay()
 	if honor_fx_delay and delay > 0.0:
 		visible = false
 		process_mode = Node.PROCESS_MODE_DISABLED
-		get_tree().create_timer(delay, true, false, true).timeout.connect(_on_start_delay_done)
+		get_tree().create_timer(delay, true, false, true).timeout.connect(_on_start_delay_done.bind(gen))
+	else:
+		visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
 
-func _on_start_delay_done() -> void:
-	if not is_inside_tree():
+func _on_start_delay_done(gen: int) -> void:
+	if gen != _delay_gen or not is_inside_tree():
 		return
 	visible = true
 	process_mode = Node.PROCESS_MODE_INHERIT
+
+## Restore the initial pose/materials/particles so this node can go back to the pool.
+func reset_for_pool() -> void:
+	_delay_gen += 1
+	prepared = true
+	start_on_enter = false
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	time = 0.0
+	for rec in trail_records:
+		rec["pts"] = PackedVector3Array()
+		rec["ages"] = PackedFloat32Array()
+		var mi = rec.get("mi")
+		if is_instance_valid(mi):
+			mi.mesh = null
+			mi.visible = false
+	for rec in particle_records:
+		var sys = rec["sys"]
+		if is_instance_valid(sys) and sys.has_method("reset_state"):
+			sys.reset_state()
+	_apply_clips()
+	for item in _all_canvas_items(self):
+		if is_instance_valid(item):
+			item.modulate = Color.WHITE
+
+func _all_canvas_items(n: Node) -> Array:
+	var out: Array = []
+	if n is CanvasItem:
+		out.append(n)
+	for ch in n.get_children():
+		out.append_array(_all_canvas_items(ch))
+	return out
+
+## Start a pooled spare after it has been reparented and positioned.
+func begin() -> void:
+	prepared = false
+	refresh_ground_clip()
+	_schedule_delay()
+
+func refresh_ground_clip() -> void:
+	if clip_ground_nodes == "":
+		return
+	var y := global_position.y + clip_ground_offset
+	for rec in particle_records:
+		if bool(rec.get("clip", false)):
+			var sys = rec["sys"]
+			if is_instance_valid(sys):
+				sys.clip_canvas_y = y
 
 ## Official one-shot lifecycle: all non-looping systems are done and every
 ## non-looping clip has ended. The spawner waits this, then `_delayToFinish`.
@@ -157,19 +242,36 @@ func _root_fx_delay() -> float:
 func _load_runtime() -> void:
 	var self_script := get_script() as Script
 	var dir: String = self_script.resource_path.get_base_dir() + "/"
-	fx_mix = load(dir + "effect_fx_mix.gdshader")
-	fx_add = load(dir + "effect_fx_add.gdshader")
-	fx_disturb_mix = load(dir + "effect_fx_disturb_mix.gdshader")
-	fx_disturb_add = load(dir + "effect_fx_disturb_add.gdshader")
-	fx_cvs_mix = load(dir + "effect_fx_disturb_particle.gdshader")
-	fx_cvs_add = load(dir + "effect_fx_disturb_particle_add.gdshader")
-	fx_anchor_mix = load(dir + "effect_fx_disturb_anchor_mix.gdshader")
-	fx_anchor_add = load(dir + "effect_fx_disturb_anchor_add.gdshader")
-	fx_origin_mix = load(dir + "effect_fx_disturb_origin_mix.gdshader")
-	fx_origin_add = load(dir + "effect_fx_disturb_origin_add.gdshader")
-	fx_ram_mix = load(dir + "effect_fx_ram_mix.gdshader")
-	fx_ram_add = load(dir + "effect_fx_ram_add.gdshader")
-	particle_script = load(dir + "StrongholdParticleSystem.gd")
+	if not _shared_runtime.has(dir):
+		_shared_runtime[dir] = {
+			"mix": load(dir + "effect_fx_mix.gdshader"),
+			"add": load(dir + "effect_fx_add.gdshader"),
+			"disturb_mix": load(dir + "effect_fx_disturb_mix.gdshader"),
+			"disturb_add": load(dir + "effect_fx_disturb_add.gdshader"),
+			"cvs_mix": load(dir + "effect_fx_disturb_particle.gdshader"),
+			"cvs_add": load(dir + "effect_fx_disturb_particle_add.gdshader"),
+			"anchor_mix": load(dir + "effect_fx_disturb_anchor_mix.gdshader"),
+			"anchor_add": load(dir + "effect_fx_disturb_anchor_add.gdshader"),
+			"origin_mix": load(dir + "effect_fx_disturb_origin_mix.gdshader"),
+			"origin_add": load(dir + "effect_fx_disturb_origin_add.gdshader"),
+			"ram_mix": load(dir + "effect_fx_ram_mix.gdshader"),
+			"ram_add": load(dir + "effect_fx_ram_add.gdshader"),
+			"particle": load(dir + "StrongholdParticleSystem.gd"),
+		}
+	var rt: Dictionary = _shared_runtime[dir]
+	fx_mix = rt["mix"]
+	fx_add = rt["add"]
+	fx_disturb_mix = rt["disturb_mix"]
+	fx_disturb_add = rt["disturb_add"]
+	fx_cvs_mix = rt["cvs_mix"]
+	fx_cvs_add = rt["cvs_add"]
+	fx_anchor_mix = rt["anchor_mix"]
+	fx_anchor_add = rt["anchor_add"]
+	fx_origin_mix = rt["origin_mix"]
+	fx_origin_add = rt["origin_add"]
+	fx_ram_mix = rt["ram_mix"]
+	fx_ram_add = rt["ram_add"]
+	particle_script = rt["particle"]
 
 func _asset_dir() -> String:
 	if asset_dir != "":
@@ -187,11 +289,16 @@ func _quad_path() -> String:
 	return p if FileAccess.file_exists(p) else QUAD
 
 func load_descriptor(path: String) -> void:
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null:
-		push_error("StrongholdEffectPlayer: " + path)
+	if not _shared_desc.has(path):
+		var f := FileAccess.open(path, FileAccess.READ)
+		if f == null:
+			push_error("StrongholdEffectPlayer: " + path)
+			return
+		var parsed = JSON.parse_string(f.get_as_text())
+		_shared_desc[path] = parsed if parsed is Dictionary else {}
+	desc = _shared_desc[path]
+	if desc.is_empty():
 		return
-	desc = JSON.parse_string(f.get_as_text())
 	_build()
 
 func _build() -> void:
@@ -262,6 +369,7 @@ func _build() -> void:
 		if n.has("lineRenderer"):
 			_add_line(n, world[i])
 	_parse_clips()
+	_parse_uv_tweeners()
 
 ## Decoded Animator clips (only a few weapon effects use them): a list of
 ## per-node property curves. `localEulerAnglesRaw.*` is the usual case.
@@ -445,6 +553,78 @@ func _apply_clips() -> void:
 	if not clip_data.is_empty():
 		_apply_clip_data()
 	_apply_visibility()
+	_apply_uv_tweeners()
+
+## FxUVTweener / FxUVTweenerAdvance: scroll _MainTex_ST and the second map's
+## ST offset by speed * t (official effect.js tweeners). Materials like
+## Dissolve Add use the second map (_DissolveTex) to make beams flow.
+func _parse_uv_tweeners() -> void:
+	uv_tweeners.clear()
+	var list: Array = desc.get("nodes", [])
+	for i in list.size():
+		for b in (list[i] as Dictionary).get("behaviours", []):
+			if not (b is Dictionary) or b.get("enabled", true) == false:
+				continue
+			var cls := str(b.get("class", ""))
+			if cls != "FxUVTweener" and cls != "FxUVTweenerAdvance":
+				continue
+			var f: Dictionary = b.get("fields", {})
+			var second := str(f.get("secondMapName", "")) if int(f.get("useSecondMap", 0)) != 0 else ""
+			var advance_period := 0.0
+			if cls == "FxUVTweenerAdvance" and int(f.get("tweenRepeat", 0)) != 0:
+				advance_period = maxf(0.0, float(f.get("tweenAnmTime", 0.0)))
+			var extra: Array = []
+			if f.get("extraMapSettings") is Array:
+				for ex in f["extraMapSettings"]:
+					if ex is Dictionary and str(ex.get("name", "")) != "":
+						extra.append(ex)
+			uv_tweeners.append({
+				"node": i,
+				"x": float(f.get("xspeed", 0.0)),
+				"y": float(f.get("yspeed", 0.0)),
+				"second": second,
+				"sx": float(f.get("secondXSpeed", 0.0)),
+				"sy": float(f.get("secondYSpeed", 0.0)),
+				"keep": int(f.get("keepInitOffset", 1)) != 0,
+				"period": advance_period,
+				"extra": extra,
+			})
+
+func _apply_uv_tweeners() -> void:
+	if uv_tweeners.is_empty():
+		return
+	for tw in uv_tweeners:
+		var nid := int(tw["node"])
+		if nid < 0 or nid >= nodes.size() or _hidden_nodes.has(nid):
+			continue
+		var t: float = time
+		var period := float(tw.get("period", 0.0))
+		if period > 0.0:
+			t = fposmod(t, period)
+		var keep := bool(tw.get("keep", true))
+		_tween_st(nid, "_MainTex_ST", float(tw["x"]) * t, float(tw["y"]) * t, keep)
+		var second := str(tw.get("second", ""))
+		if second != "":
+			_tween_st(nid, second + "_ST", float(tw["sx"]) * t, float(tw["sy"]) * t, keep)
+		for ex in tw.get("extra", []):
+			if ex is Dictionary:
+				var nm := str(ex.get("name", ""))
+				if nm != "":
+					_tween_st(nid, nm + "_ST", float(ex.get("xspeed", 0.0)) * t, float(ex.get("yspeed", 0.0)) * t, keep)
+
+func _tween_st(nid: int, map_key: String, dx: float, dy: float, keep: bool) -> void:
+	for rec in mat_records:
+		if int(rec["node"]) != nid:
+			continue
+		var uniform := str(rec.get("st_uniforms", {}).get(map_key, ""))
+		if uniform == "":
+			continue
+		var mat = rec["mat"]
+		if not (mat is ShaderMaterial) or not is_instance_valid(mat):
+			continue
+		var base: Vector4 = rec.get("st_bases", {}).get(map_key, Vector4(1, 1, 0, 0))
+		var st := Vector4(base.x, base.y, (base.z if keep else 0.0) + dx, (base.w if keep else 0.0) + dy)
+		mat.set_shader_parameter(uniform, st)
 
 func _apply_clip_data() -> void:
 	var nlist: Array = desc.get("nodes", [])
@@ -550,12 +730,34 @@ func _apply_visibility() -> void:
 func _register_mat(nid: int, m: Dictionary, mat: Material, particle: bool) -> void:
 	if nid < 0 or not (mat is ShaderMaterial):
 		return
-	var main: Dictionary = (m.get("textures", {}) as Dictionary).get("_MainTex", {})
+	var texs: Dictionary = m.get("textures", {})
+	var main: Dictionary = texs.get("_MainTex", {})
+	var st_uniforms := {"_MainTex_ST": "main_st"}
+	if _is_anchor(m):
+		st_uniforms["_DisturTex_ST"] = "distur_st"
+		st_uniforms["_DisturTex_02_ST"] = "distur_st_02"
+		st_uniforms["_WeightTex_ST"] = "weight_st"
+		st_uniforms["_DissolveTex_ST"] = "dissolve_st"
+	elif _is_origin(m):
+		st_uniforms["_DisturTex_ST"] = "distur_st"
+	elif _is_ram(m):
+		st_uniforms["_RamTex_ST"] = "ram_st"
+		st_uniforms["_DisturbTex_ST"] = "disturb_st"
+		st_uniforms["_DissolveTex_ST"] = "dissolve_st"
+	elif _is_disturb(m):
+		st_uniforms["_DissolveTex_ST"] = "dissolve_st"
+		st_uniforms["_DisturbTex_ST"] = "disturb_st"
+		st_uniforms["_WeightTex_ST"] = "weight_st"
+	var st_bases := {"_MainTex_ST": _st(main)}
+	for pair in [["_DisturTex", "_DisturTex_ST"], ["_DisturTex_02", "_DisturTex_02_ST"], ["_DissolveTex", "_DissolveTex_ST"], ["_DisturbTex", "_DisturbTex_ST"], ["_WeightTex", "_WeightTex_ST"], ["_RamTex", "_RamTex_ST"]]:
+		if st_uniforms.has(pair[1]):
+			st_bases[pair[1]] = _st(texs.get(pair[0], {}))
 	mat_records.append({
 		"node": nid, "mat": mat, "particle": particle,
 		"disturb": _is_disturb(m),
 		"main_color": _is_disturb(m) or _is_anchor(m) or _is_origin(m) or _is_ram(m),
 		"color": _color(m), "st": _st(main),
+		"st_uniforms": st_uniforms, "st_bases": st_bases,
 	})
 
 ## Material curves are part of the source animation clips (not decoration):
@@ -672,17 +874,33 @@ func _material(index: int) -> Dictionary:
 func _tex_path(key) -> String:
 	if not (key is String) or key == "":
 		return ""
+	var cache_key := _asset_dir() + "|" + str(key)
+	if _shared_tex_path.has(cache_key):
+		return _shared_tex_path[cache_key]
 	# `tex_clean/` wins when the alpha-bleed pass has produced it.
+	var found := ""
 	for sub in ["tex_clean/", "tex/"]:
 		for ext in [".webp", ".png"]:
 			var p: String = _asset_dir() + str(sub) + str(key) + str(ext)
 			if ResourceLoader.exists(p):
-				return p
-	return _asset_dir() + "tex/" + key + ".webp"
+				found = p
+				break
+		if found != "":
+			break
+	if found == "":
+		found = _asset_dir() + "tex/" + key + ".webp"
+	_shared_tex_path[cache_key] = found
+	return found
 
 func _tex(key) -> Texture2D:
 	var p := _tex_path(key)
-	return load(p) if p != "" and ResourceLoader.exists(p) else null
+	if p == "":
+		return null
+	if _shared_tex.has(p):
+		return _shared_tex[p]
+	var tex: Texture2D = load(p) if ResourceLoader.exists(p) else null
+	_shared_tex[p] = tex
+	return tex
 
 func _num(v, d: float = 0.0) -> float:
 	if v is float or v is int:
@@ -1024,11 +1242,16 @@ func _mat(mat: Dictionary) -> Material:
 	return sm
 
 func _load_mesh_json(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var f := FileAccess.open(path, FileAccess.READ)
-	var d = JSON.parse_string(f.get_as_text())
-	return d if d is Dictionary else {}
+	if _shared_mesh.has(path):
+		return _shared_mesh[path]
+	var out := {}
+	if FileAccess.file_exists(path):
+		var f := FileAccess.open(path, FileAccess.READ)
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			out = d
+	_shared_mesh[path] = out
+	return out
 
 func _add_mesh(n: Dictionary, xf: Transform3D) -> void:
 	var r: Dictionary = n.get("meshRenderer", {})
@@ -1159,13 +1382,15 @@ func _add_particles(n: Dictionary, xf: Transform3D) -> void:
 	sys.position = origin0
 	_z_apply(sys, int(pr.get("m_SortingOrder", 0)), is_front)
 	add_child(sys)
+	var is_clip := false
 	if clip_ground_nodes != "":
 		if _clip_names.is_empty():
 			for part in clip_ground_nodes.split(","):
 				_clip_names[part.strip_edges()] = true
 		if _clip_names.has(str(n.get("name", ""))):
+			is_clip = true
 			sys.clip_canvas_y = global_position.y + clip_ground_offset
-	particle_records.append({"sys": sys, "node": int(n.get("id", -1)), "base": xf})
+	particle_records.append({"sys": sys, "node": int(n.get("id", -1)), "base": xf, "clip": is_clip})
 
 func _curve(keys) -> Curve:
 	var c := Curve.new(); c.bake_resolution = 32

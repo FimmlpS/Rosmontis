@@ -22,6 +22,9 @@
 	"ROSMONTISA-VOID_WHISPER.title":"Void Whisper",
 	"ROSMONTISA-VOID_WHISPER.description":"Deal {Damage:diff()} damage.\nIf there is an [gold]Ethereal[/gold] card in your draw pile, draw 1 of them into your hand.",
 
+	"ROSMONTISA-INCLUSION_EXCLUSION.title":"Inclusion-Exclusion Principle",
+	"ROSMONTISA-INCLUSION_EXCLUSION.description":"Apply {DiscretePower:diff()} [gold]Discrete[/gold].\nFor {InclusionExclusionPower:diff()} turn(s), each stack of [gold]Discrete[/gold] reduces the damage enemies deal to you by 1%.",
+
 	"UNCOMMON-RARE":"",
 
 	"ROSMONTISA-HYPOCENTER.title":"Hypocenter",
@@ -68,8 +71,8 @@
 	"ROSMONTISA-LOST_MARK.description":"Your [gold]Attack[/gold] cards additionally deal {MarkDamage:diff()} attack damage when played.\nIf the card does not target a single enemy, hit a random enemy instead.",
 
 	"ROSMONTISA-ANTINOMY.title":"Antinomy",
-	"ROSMONTISA-ANTINOMY.description":"Draw {Cards:diff()} cards.\nChoose 2 cards in your hand and swap their [gold]Ethereal[/gold] property.",
-	"ROSMONTISA-ANTINOMY.selectionScreenPrompt":"Choose 2 cards in your hand to swap their [gold]Ethereal[/gold] property.",
+	"ROSMONTISA-ANTINOMY.description":"Draw {Cards:diff()} cards.\nChoose 2 cards in your hand and swap their positions and [gold]Ethereal[/gold] property.",
+	"ROSMONTISA-ANTINOMY.selectionScreenPrompt":"Choose 2 cards in your hand to swap their positions and [gold]Ethereal[/gold] property.",
 
 	"ROSMONTISA-GATHERING_EMBERS.title":"Gathering Embers",
 	"ROSMONTISA-GATHERING_EMBERS.description":"Fill your hand with [gold]Ethereal[/gold] [gold]Burn[/gold].\nEach time one is generated, deal {Damage:diff()} damage once.",
@@ -99,6 +102,12 @@
 
 	"ROSMONTISA-DERANGEMENT.title":"Derangement",
 	"ROSMONTISA-DERANGEMENT.description":"Apply {DiscretePower:diff()} [gold]Discrete[/gold].\nApply 1 additional Vector, prioritizing [gold]Thought Turbulence[/gold].",
+
+	"ROSMONTISA-PERCEPTION_STABILIZATION.title":"Perception Stabilization",
+	"ROSMONTISA-PERCEPTION_STABILIZATION.description":"Randomly designate 1 card in your hand. At the end of your turn, auto-play it 2 times.\nRe-designate when it leaves your hand or at the start of your turn.",
+
+	"ROSMONTISA-AS_YOU_WISH.title":"As You Wish",
+	"ROSMONTISA-AS_YOU_WISH.description":"Summon a Tactical Gear near the 2 enemies with the highest HP.\nDeal {Damage:diff()} damage to ALL enemies.",
 
 	"ANCIENT-SPECIAL":""
 }

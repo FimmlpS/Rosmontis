@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/stronghold_fx/StrongholdEffectPlayer.gd" id="1"]
+
+[node name="rosmon_skill_03_b_hit_01" type="Node2D"]
+script = ExtResource("1")
+descriptor_path = "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_01.json"
+unit_scale = 220

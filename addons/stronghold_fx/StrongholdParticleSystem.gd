@@ -642,6 +642,32 @@ func _update(delta: float) -> void:
 					else:
 						break
 
+## Restore the initial simulation state so the enclosing effect can be reused.
+func reset_state() -> void:
+	parts.clear()
+	time = 0.0
+	emit_acc = 0.0
+	started = false
+	loop_time = 0.0
+	delay = float(ps.get("startDelay", 0.0))
+	rng.seed = int(ps.get("randomSeed", 0)) + 7919
+	for b in bursts:
+		b["next_k"] = 0
+		b["acc"] = 0.0
+	if is_instance_valid(mesh_inst):
+		mesh_inst.mesh = null
+	if prewarm and not screen_global:
+		started = true
+		var step := 1.0 / 30.0
+		var t := 0.0
+		while t < life_max:
+			_update(step)
+			t += step
+		started = false
+		time = 0.0
+		loop_time = 0.0
+		emit_acc = 0.0
+
 ## True once a one-shot system has emitted everything and all particles died
 ## (official Effect lifecycle: the effect finishes when its systems are done).
 func is_finished() -> bool:
@@ -796,9 +822,9 @@ func _make_screen_particle() -> Dictionary:
 	var scg := pxf * project_world(world + gw * 0.01)
 	var g2 := (scg - sc) / 0.01
 	var k_at := unit_scale * cam_depth / maxf(cam_depth + world.z, CAM_EPS)
-	var gscale := absf(pxf.get_scale().x)
-	var sx := base_x * absf(node_scale.x) * k_at * gscale
-	var sy := base_y * absf(node_scale.y) * k_at * gscale
+	var gscale := pxf.get_scale()
+	var sx := base_x * absf(node_scale.x) * k_at * absf(gscale.x)
+	var sy := base_y * absf(node_scale.y) * k_at * absf(gscale.y)
 	var col := color_min.lerp(color_max, rng.randf())
 	var col0 := col
 	if color_grad != null:
@@ -1179,6 +1205,10 @@ func _build_screen_clipped(n: int, order: Array, vh: float) -> void:
 
 func _write_arrays(verts: PackedVector3Array, uvs: PackedVector2Array, cols: PackedColorArray,
 		idx: PackedInt32Array, cust0: PackedFloat32Array, cust1: PackedFloat32Array) -> void:
+	if verts.is_empty() or idx.is_empty():
+		mesh_inst.mesh = null
+		mesh_inst.visible = false
+		return
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts

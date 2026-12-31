@@ -81,5 +81,14 @@
 	"ROSMONTISA-TEMPORARY_TOUCH_POWER.description": "回合结束时失去{Amount}层[gold]触感[/gold]。",
 
     "ROSMONTISA-LOST_MARK_POWER.title": "迷失者印记",
-    "ROSMONTISA-LOST_MARK_POWER.description": "你的攻击牌在打出时额外执行：造成{Amount}点攻击伤害。"
+    "ROSMONTISA-LOST_MARK_POWER.description": "你的攻击牌在打出时额外执行：造成{Amount}点攻击伤害。",
+
+    "ROSMONTISA-PERCEPTION_STABILIZATION_POWER.title": "感知稳定",
+    "ROSMONTISA-PERCEPTION_STABILIZATION_POWER.description": "随机指定{Amount}张手牌，回合结束时自动打出2次。\n其离开手牌或回合开始时重新指定。",
+
+    "ROSMONTISA-TACTICAL_GEAR_POWER.title": "战术装备",
+    "ROSMONTISA-TACTICAL_GEAR_POWER.description": "视为敌方单位，锁定目标敌人直至其死亡。在此期间失去生命时，使被锁定敌人失去等量生命。",
+
+    "ROSMONTISA-INCLUSION_EXCLUSION_POWER.title": "容斥原理",
+    "ROSMONTISA-INCLUSION_EXCLUSION_POWER.description": "在{Amount}回合内，当拥有[gold]离散[/gold]的敌人攻击你时，每层[gold]离散[/gold]使其攻击伤害降低1％。"
 }

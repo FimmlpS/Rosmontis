@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using Rosmontisa.Scripts.Order;
 using Rosmontisa.Scripts.Pools;
 
 namespace Rosmontisa.Scripts.Cards.Skill;
@@ -46,20 +47,20 @@ public class Antinomy : AbstractRosmontisCard
         CardModel second = selected[1];
         bool firstEthereal = first.GetKeywordsWithSources(KeywordSources.Local).Contains(CardKeyword.Ethereal);
         bool secondEthereal = second.GetKeywordsWithSources(KeywordSources.Local).Contains(CardKeyword.Ethereal);
-        if (firstEthereal == secondEthereal)
+        if (firstEthereal != secondEthereal)
         {
-            return;
+            if (firstEthereal)
+            {
+                CardCmd.RemoveKeyword(first, CardKeyword.Ethereal);
+                CardCmd.ApplyKeyword(second, CardKeyword.Ethereal);
+            }
+            else
+            {
+                CardCmd.RemoveKeyword(second, CardKeyword.Ethereal);
+                CardCmd.ApplyKeyword(first, CardKeyword.Ethereal);
+            }
         }
-        if (firstEthereal)
-        {
-            CardCmd.RemoveKeyword(first, CardKeyword.Ethereal);
-            CardCmd.ApplyKeyword(second, CardKeyword.Ethereal);
-        }
-        else
-        {
-            CardCmd.RemoveKeyword(second, CardKeyword.Ethereal);
-            CardCmd.ApplyKeyword(first, CardKeyword.Ethereal);
-        }
+        CardOrder.SwapPositions(first, second);
     }
 
     protected override void OnUpgrade()

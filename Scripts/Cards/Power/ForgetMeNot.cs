@@ -13,7 +13,7 @@ namespace Rosmontisa.Scripts.Cards.Power;
 public class ForgetMeNot : AbstractRosmontisCard
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
-        HoverTipFactory.FromCard<Convention>()
+        HoverTipFactory.FromCard<Convention>(true)
     ];
 
     public ForgetMeNot() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)

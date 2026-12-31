@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://djpan3akobbr6"
+path="res://.godot/imported/token_10012_rosmon_shield.atlas-b29e0b0ed5d29a76666986f06bbc9555.spatlas"
+
+[deps]
+
+source_file="res://Rosmontisa/images/char/rosmon_shield_default/front/token_10012_rosmon_shield.atlas"
+dest_files=["res://.godot/imported/token_10012_rosmon_shield.atlas-b29e0b0ed5d29a76666986f06bbc9555.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

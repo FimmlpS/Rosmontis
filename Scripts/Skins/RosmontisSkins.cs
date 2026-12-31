@@ -7,8 +7,8 @@ using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
 namespace Rosmontisa.Scripts.Skins;
 
-/// <summary>一套皮肤：key、本地化键，以及战斗 / 篝火 / 商店三个场景。</summary>
-public sealed record RosmontisSkin(int Index, string Key, string NameKey, string ModelPath, string RestPath, string MerchantPath);
+/// <summary>一套皮肤：key、本地化键，以及战斗 / 篝火 / 商店 / 战术装备场景。</summary>
+public sealed record RosmontisSkin(int Index, string Key, string NameKey, string ModelPath, string RestPath, string MerchantPath, string TokenPath);
 
 /// <summary>
 /// 皮肤表 + 当前选择。顺序：默认、拥抱新生、轻盈一梦。
@@ -21,15 +21,18 @@ public static class RosmontisSkins
         new(0, "Default", "ROSMONTISA-SKIN.name.0",
             "res://Rosmontisa/scenes/rosmon_default_model.tscn",
             "res://Rosmontisa/scenes/rosmon_default_rest.tscn",
-            "res://Rosmontisa/scenes/rosmon_default_merchant.tscn"),
+            "res://Rosmontisa/scenes/rosmon_default_merchant.tscn",
+            "res://Rosmontisa/scenes/rosmon_shield_default_enemy.tscn"),
         new(1, "Epoque", "ROSMONTISA-SKIN.name.1",
             "res://Rosmontisa/scenes/rosmon_epoque_17_model.tscn",
             "res://Rosmontisa/scenes/rosmon_epoque_17_rest.tscn",
-            "res://Rosmontisa/scenes/rosmon_epoque_17_merchant.tscn"),
+            "res://Rosmontisa/scenes/rosmon_epoque_17_merchant.tscn",
+            "res://Rosmontisa/scenes/rosmon_shield_epoque_17_enemy.tscn"),
         new(2, "Sale", "ROSMONTISA-SKIN.name.2",
             "res://Rosmontisa/scenes/rosmon_sale_16_model.tscn",
             "res://Rosmontisa/scenes/rosmon_sale_16_rest.tscn",
-            "res://Rosmontisa/scenes/rosmon_sale_16_merchant.tscn"),
+            "res://Rosmontisa/scenes/rosmon_sale_16_merchant.tscn",
+            "res://Rosmontisa/scenes/rosmon_shield_sale_16_enemy.tscn"),
     ];
 
     /// <summary>当前皮肤索引（越界一律退回默认；写入会顺手落盘）。</summary>
@@ -77,6 +80,7 @@ public static class RosmontisSkins
             skin.ModelPath.RegisterSceneForConversion<NCreatureVisuals>(null);
             skin.RestPath.RegisterSceneForConversion<NRestSiteCharacter>(null);
             skin.MerchantPath.RegisterSceneForConversion<NMerchantCharacter>(null);
+            skin.TokenPath.RegisterSceneForConversion<NCreatureVisuals>(null);
         }
     }
 }

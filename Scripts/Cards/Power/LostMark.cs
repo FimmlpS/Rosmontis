@@ -17,7 +17,7 @@ public class LostMark : AbstractRosmontisCard
     ];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("MarkDamage", 4)
+        new DynamicVar("MarkDamage", 3)
     ];
 
     public LostMark() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)

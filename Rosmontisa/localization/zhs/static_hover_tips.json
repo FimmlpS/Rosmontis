@@ -7,5 +7,6 @@
     "ROSMONTISA-ORDER-FRONT.title": "选择要前置的牌（{Amount}张）",
     "ROSMONTISA-ORDER-BACK.title": "选择要后置的牌（{Amount}张）",
     "ROSMONTISA-ORDER-BACK-REPEAT.title": "选择要后置的牌（{Amount}张），重复选牌直至与上一次相同",
-    "ROSMONTISA-LOST_MARK_MODIFIER.text": "「迷失」造成{Damage:diff()}点伤害。"
+    "ROSMONTISA-LOST_MARK_MODIFIER.text": "「迷失」造成{Damage:diff()}点伤害。",
+    "ROSMONTISA-PERCEPTION_STABILIZATION_MODIFIER.text": "[blue]「感知稳定」[/blue]"
 }

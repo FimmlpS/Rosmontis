@@ -74,5 +74,14 @@
 	"ROSMONTISA-TEMPORARY_TOUCH_POWER.description": "At the end of the turn, lose {Amount} [gold]Touch[/gold].",
 
     "ROSMONTISA-LOST_MARK_POWER.title": "Mark of the Lost",
-    "ROSMONTISA-LOST_MARK_POWER.description": "Your attack cards additionally deal {Amount} attack damage when played.\nIf the card does not target a single enemy, hit a random enemy instead."
+    "ROSMONTISA-LOST_MARK_POWER.description": "Your attack cards additionally deal {Amount} attack damage when played.\nIf the card does not target a single enemy, hit a random enemy instead.",
+
+    "ROSMONTISA-PERCEPTION_STABILIZATION_POWER.title": "Perception Stabilization",
+    "ROSMONTISA-PERCEPTION_STABILIZATION_POWER.description": "Randomly designate {Amount} card(s) in your hand. At the end of your turn, auto-play it 2 times.\nRe-designate when it leaves your hand or at the start of your turn.",
+
+    "ROSMONTISA-TACTICAL_GEAR_POWER.title": "Tactical Gear",
+    "ROSMONTISA-TACTICAL_GEAR_POWER.description": "Treated as an enemy unit. Locks onto the target enemy until it dies. While locked, whenever this unit loses HP, the locked enemy loses the same amount of HP.",
+
+    "ROSMONTISA-INCLUSION_EXCLUSION_POWER.title": "Inclusion-Exclusion Principle",
+    "ROSMONTISA-INCLUSION_EXCLUSION_POWER.description": "For {Amount} turn(s), when an enemy with [gold]Discrete[/gold] attacks you, each stack of [gold]Discrete[/gold] reduces its attack damage by 1%."
 }

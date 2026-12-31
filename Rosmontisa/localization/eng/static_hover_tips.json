@@ -7,5 +7,6 @@
     "ROSMONTISA-ORDER-FRONT.title": "Choose {Amount} card(s) to move to the front",
     "ROSMONTISA-ORDER-BACK.title": "Choose {Amount} card(s) to move to the back",
     "ROSMONTISA-ORDER-BACK-REPEAT.title": "Choose {Amount} card(s) to move to the back; repeat until you choose the same card as last time",
-    "ROSMONTISA-LOST_MARK_MODIFIER.text": "Lost: Deal {Damage:diff()} damage."
+    "ROSMONTISA-LOST_MARK_MODIFIER.text": "Lost: Deal {Damage:diff()} damage.",
+    "ROSMONTISA-PERCEPTION_STABILIZATION_MODIFIER.text": "[blue]Perception Stabilization[/blue]"
 }

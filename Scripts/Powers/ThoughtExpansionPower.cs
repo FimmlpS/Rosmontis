@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Rosmontisa.Scripts.Cards.Attack;
+using Rosmontisa.Scripts.Effects;
 
 namespace Rosmontisa.Scripts.Powers;
 
@@ -25,6 +26,10 @@ public class ThoughtExpansionPower : AbstractRosmontisPower
         List<Creature> enemies = Owner.CombatState.HittableEnemies.ToList();
         if (enemies.Count > 0)
         {
+            foreach (Creature enemy in enemies)
+            {
+                RosmontisCombatVfx.PlayRingExpand(enemy);
+            }
             await CreatureCmd.Damage(choiceContext, enemies, result.TotalDamage, ValueProp.Unblockable | ValueProp.Unpowered, Owner);
         }
     }

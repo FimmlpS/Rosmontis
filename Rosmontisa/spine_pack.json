@@ -229,7 +229,9 @@
           "baked_visibility": {},
           "rotation_keys_unwrapped": 117,
           "rotation_keys_restored": 0,
-          "textures_unpremultiplied": [],
+          "textures_unpremultiplied": [
+            "char_391_rosmon_epoque_17.png"
+          ],
           "deform_keyframes_lost": 0,
           "deform_vertices_lost": 0,
           "deform_keyframes_restored": 0,
@@ -243,7 +245,9 @@
             "nonempty": 65,
             "vertices": 540
           },
-          "warnings": []
+          "warnings": [
+            "char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)"
+          ]
         },
         "build": {
           "source_spine": "3.8.99",
@@ -332,6 +336,7 @@
         "ok": true,
         "errors": [],
         "warnings": [
+          "char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
           "build_char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
           "atlas page build_char_391_rosmon_epoque_17.png is 416x416 but the atlas declares 624x624; rescaled region coords by 0.666667",
           "neither atlas is complete; build atlas misses 1 vs front 7 ; using build (missing: F_L_Hand2)"
@@ -554,7 +559,253 @@
         ]
       },
       "generated_at": "2026-12-16T11:00:00.803392+00:00"
+    },
+    {
+      "id": "token_10012_rosmon_shield",
+      "display_name": "迷迭香的战术装备",
+      "source_root": "char_spine",
+      "source_url": "https://torappu.prts.wiki/asset?path=raw/char_spine/token_10012_rosmon_shield",
+      "kind": "enemy",
+      "slug": "rosmon_shield_default",
+      "node_name": "RosmonShieldDefault",
+      "skin": "defaultskin",
+      "mod_id": "Rosmontisa",
+      "spine_version": "4.2.11",
+      "parts": {
+        "front": {
+          "source_spine": "3.8.99",
+          "animations": [
+            "Default",
+            "Die",
+            "Idle",
+            "Start"
+          ],
+          "skins": [
+            "default"
+          ],
+          "cloned": {},
+          "atlas": "res://Rosmontisa/images/char/rosmon_shield_default/front/token_10012_rosmon_shield.atlas",
+          "atlas_source": "own",
+          "skel": "res://Rosmontisa/images/char/rosmon_shield_default/front/token_10012_rosmon_shield.skel",
+          "tres": "res://Rosmontisa/images/char/rosmon_shield_default/rosmon_shield_default.tres",
+          "skeleton_box": {
+            "x": -163.5,
+            "y": -26.26,
+            "width": 320.68,
+            "height": 465.9
+          },
+          "baked_visibility": {},
+          "rotation_keys_unwrapped": 6,
+          "rotation_keys_restored": 0,
+          "textures_unpremultiplied": [
+            "token_10012_rosmon_shield.png"
+          ],
+          "deform_keyframes_lost": 0,
+          "deform_vertices_lost": 0,
+          "deform_keyframes_restored": 0,
+          "deform_stats_source": {
+            "total": 15,
+            "nonempty": 15,
+            "vertices": 641
+          },
+          "deform_stats_output": {
+            "total": 15,
+            "nonempty": 15,
+            "vertices": 641
+          },
+          "warnings": [
+            "token_10012_rosmon_shield.png: unpremultiplied alpha (removed dark fringes)"
+          ]
+        }
+      },
+      "scenes": {
+        "enemy": "res://Rosmontisa/scenes/rosmon_shield_default_enemy.tscn"
+      },
+      "usage": {
+        "kind": "enemy",
+        "CustomVisualPath": "res://Rosmontisa/scenes/rosmon_shield_default_enemy.tscn",
+        "AnimationState": "SetupAnimationState(controller, \"Idle\", \"Die\", false, null, false, null, false)"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "token_10012_rosmon_shield.png: unpremultiplied alpha (removed dark fringes)"
+        ],
+        "godot": {
+          "ok": true,
+          "import_code": 0,
+          "checked": 1,
+          "failed": [],
+          "output": "SPINE_FORGE_OK res://Rosmontisa/images/char/rosmon_shield_default/rosmon_shield_default.tres anims=[\"Default\", \"Die\", \"Idle\", \"Start\"]\nSPINE_FORGE_DONE failed=0"
+        }
+      },
+      "generated_at": "2026-12-31T20:57:43.772599+00:00"
+    },
+    {
+      "id": "token_10012_rosmon_shield",
+      "display_name": "迷迭香的战术装备",
+      "source_root": "char_spine",
+      "source_url": "https://torappu.prts.wiki/asset?path=raw/char_spine/token_10012_rosmon_shield",
+      "kind": "enemy",
+      "slug": "rosmon_shield_epoque_17",
+      "node_name": "RosmonShieldEpoque",
+      "skin": "token_10012_rosmon_shield_epoque_17",
+      "mod_id": "Rosmontisa",
+      "spine_version": "4.2.11",
+      "parts": {
+        "front": {
+          "source_spine": "3.8.99",
+          "animations": [
+            "Default",
+            "Die",
+            "Idle",
+            "Start"
+          ],
+          "skins": [
+            "default"
+          ],
+          "cloned": {},
+          "atlas": "res://Rosmontisa/images/char/rosmon_shield_epoque_17/front/token_10012_rosmon_shield_epoque_17.atlas",
+          "atlas_source": "own",
+          "skel": "res://Rosmontisa/images/char/rosmon_shield_epoque_17/front/token_10012_rosmon_shield_epoque_17.skel",
+          "tres": "res://Rosmontisa/images/char/rosmon_shield_epoque_17/rosmon_shield_epoque_17.tres",
+          "skeleton_box": {
+            "x": -128.75,
+            "y": -57.13,
+            "width": 267.0,
+            "height": 417.5
+          },
+          "baked_visibility": {},
+          "rotation_keys_unwrapped": 0,
+          "rotation_keys_restored": 0,
+          "textures_unpremultiplied": [
+            "token_10012_rosmon_shield_epoque_17.png"
+          ],
+          "deform_keyframes_lost": 0,
+          "deform_vertices_lost": 0,
+          "deform_keyframes_restored": 0,
+          "deform_stats_source": {
+            "total": 0,
+            "nonempty": 0,
+            "vertices": 0
+          },
+          "deform_stats_output": {
+            "total": 0,
+            "nonempty": 0,
+            "vertices": 0
+          },
+          "warnings": [
+            "token_10012_rosmon_shield_epoque_17.png: unpremultiplied alpha (removed dark fringes)"
+          ]
+        }
+      },
+      "scenes": {
+        "enemy": "res://Rosmontisa/scenes/rosmon_shield_epoque_17_enemy.tscn"
+      },
+      "usage": {
+        "kind": "enemy",
+        "CustomVisualPath": "res://Rosmontisa/scenes/rosmon_shield_epoque_17_enemy.tscn",
+        "AnimationState": "SetupAnimationState(controller, \"Idle\", \"Die\", false, null, false, null, false)"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "token_10012_rosmon_shield_epoque_17.png: unpremultiplied alpha (removed dark fringes)"
+        ],
+        "godot": {
+          "ok": true,
+          "import_code": 0,
+          "checked": 1,
+          "failed": [],
+          "output": "SPINE_FORGE_OK res://Rosmontisa/images/char/rosmon_shield_epoque_17/rosmon_shield_epoque_17.tres anims=[\"Default\", \"Die\", \"Idle\", \"Start\"]\nSPINE_FORGE_DONE failed=0"
+        }
+      },
+      "generated_at": "2026-12-31T20:58:00.071271+00:00"
+    },
+    {
+      "id": "token_10012_rosmon_shield",
+      "display_name": "迷迭香的战术装备",
+      "source_root": "char_spine",
+      "source_url": "https://torappu.prts.wiki/asset?path=raw/char_spine/token_10012_rosmon_shield",
+      "kind": "enemy",
+      "slug": "rosmon_shield_sale_16",
+      "node_name": "RosmonShieldSale",
+      "skin": "token_10012_rosmon_shield_sale_16",
+      "mod_id": "Rosmontisa",
+      "spine_version": "4.2.11",
+      "parts": {
+        "front": {
+          "source_spine": "3.8.99",
+          "animations": [
+            "Default",
+            "Die",
+            "Idle",
+            "Start"
+          ],
+          "skins": [
+            "default"
+          ],
+          "cloned": {},
+          "atlas": "res://Rosmontisa/images/char/rosmon_shield_sale_16/front/token_10012_rosmon_shield_sale_16.atlas",
+          "atlas_source": "own",
+          "skel": "res://Rosmontisa/images/char/rosmon_shield_sale_16/front/token_10012_rosmon_shield_sale_16.skel",
+          "tres": "res://Rosmontisa/images/char/rosmon_shield_sale_16/rosmon_shield_sale_16.tres",
+          "skeleton_box": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0,
+            "height": 0.0
+          },
+          "baked_visibility": {},
+          "rotation_keys_unwrapped": 0,
+          "rotation_keys_restored": 0,
+          "textures_unpremultiplied": [
+            "token_10012_rosmon_shield_sale_16.png"
+          ],
+          "deform_keyframes_lost": 0,
+          "deform_vertices_lost": 0,
+          "deform_keyframes_restored": 0,
+          "deform_stats_source": {
+            "total": 8,
+            "nonempty": 0,
+            "vertices": 0
+          },
+          "deform_stats_output": {
+            "total": 8,
+            "nonempty": 0,
+            "vertices": 0
+          },
+          "warnings": [
+            "token_10012_rosmon_shield_sale_16.png: unpremultiplied alpha (removed dark fringes)"
+          ]
+        }
+      },
+      "scenes": {
+        "enemy": "res://Rosmontisa/scenes/rosmon_shield_sale_16_enemy.tscn"
+      },
+      "usage": {
+        "kind": "enemy",
+        "CustomVisualPath": "res://Rosmontisa/scenes/rosmon_shield_sale_16_enemy.tscn",
+        "AnimationState": "SetupAnimationState(controller, \"Idle\", \"Die\", false, null, false, null, false)"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          "token_10012_rosmon_shield_sale_16.png: unpremultiplied alpha (removed dark fringes)"
+        ],
+        "godot": {
+          "ok": true,
+          "import_code": 0,
+          "checked": 1,
+          "failed": [],
+          "output": "SPINE_FORGE_OK res://Rosmontisa/images/char/rosmon_shield_sale_16/rosmon_shield_sale_16.tres anims=[\"Default\", \"Die\", \"Idle\", \"Start\"]\nSPINE_FORGE_DONE failed=0"
+        }
+      },
+      "generated_at": "2026-12-31T20:58:11.053011+00:00"
     }
   ],
-  "updated_at": "2026-12-16T11:00:00.817662+00:00"
+  "updated_at": "2026-12-31T20:58:11.053448+00:00"
 }

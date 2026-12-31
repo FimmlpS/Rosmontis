@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://un3swhqt2tg1"
-path="res://.godot/imported/perceptual_stability.png-a571237cdf1e6fc456af970710bb87cb.ctex"
+uid="uid://chnu7t1f8l6u5"
+path="res://.godot/imported/as_you_wish.png-6c74512237d876641baefb2293364e46.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Rosmontisa/images/cards/perceptual_stability.png"
-dest_files=["res://.godot/imported/perceptual_stability.png-a571237cdf1e6fc456af970710bb87cb.ctex"]
+source_file="res://Rosmontisa/images/cards/as_you_wish.png"
+dest_files=["res://.godot/imported/as_you_wish.png-6c74512237d876641baefb2293364e46.ctex"]
 
 [params]
 

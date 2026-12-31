@@ -1,10 +1,14 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using Rosmontisa.Scripts.Enums;
+using Rosmontisa.Scripts.Effects;
+using Rosmontisa.Scripts.Hand;
 using Rosmontisa.Scripts.Helpers;
 using Rosmontisa.Scripts.Pools;
 
@@ -58,7 +62,51 @@ public class FadedMemory : AbstractRosmontisCard
         {
             return;
         }
+        if (!IsRightmostFadedMemory(owner))
+        {
+            return;
+        }
         await CardPileCmd.Draw(choiceContext, 1, owner);
+    }
+
+    private bool IsRightmostFadedMemory(Player owner)
+    {
+        IReadOnlyList<CardModel>? hand = HandGeometry.GetHand(owner);
+        if (hand == null)
+        {
+            return false;
+        }
+        int index = HandGeometry.IndexOf(hand, this);
+        if (index < 0)
+        {
+            return false;
+        }
+        for (int i = index + 1; i < hand.Count; i++)
+        {
+            if (hand[i] is FadedMemory)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
+    {
+        if (Pile?.Type == PileType.Hand && Owner is { } owner)
+        {
+            FadedMemoryLinkVfx.Ensure(owner);
+        }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player == Owner && Pile?.Type == PileType.Hand)
+        {
+            FadedMemoryLinkVfx.Ensure(player);
+        }
+        return Task.CompletedTask;
     }
 
     protected override void OnUpgrade()

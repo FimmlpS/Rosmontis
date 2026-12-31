@@ -72,5 +72,348 @@
       "_delayToPlay": 0,
       "_delayToFinish": 0.5
     }
+  },
+  "rosmon_skill_03_b_hit_01": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_01.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_b_hit_01_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 27,
+    "particle_systems": 17,
+    "trails": 2,
+    "textures": 16,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_b_hit_01_stone": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_01_stone.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_b_hit_01_stone_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 5,
+    "particle_systems": 1,
+    "trails": 0,
+    "textures": 2,
+    "meshes": 1,
+    "shaders": [
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_b_hit_02": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_02.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_b_hit_02_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 27,
+    "particle_systems": 17,
+    "trails": 2,
+    "textures": 16,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_b_hit_03": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_03.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_b_hit_03_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 27,
+    "particle_systems": 17,
+    "trails": 2,
+    "textures": 16,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_b_hit_04": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_b_hit_04.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_b_hit_04_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 27,
+    "particle_systems": 17,
+    "trails": 2,
+    "textures": 16,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_buff": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_buff.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_buff_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 11,
+    "particle_systems": 5,
+    "trails": 0,
+    "textures": 10,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 1,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_buff_02": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_buff_02.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_buff_02_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 9,
+    "particle_systems": 6,
+    "trails": 0,
+    "textures": 4,
+    "meshes": 1,
+    "shaders": [
+      "additive",
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 1,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 0,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_buff_02_b": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_buff_02_b.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_buff_02_b_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 9,
+    "particle_systems": 6,
+    "trails": 0,
+    "textures": 4,
+    "meshes": 1,
+    "shaders": [
+      "additive",
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 1,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 0,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_range": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_range.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_range_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 6,
+    "particle_systems": 3,
+    "trails": 0,
+    "textures": 5,
+    "meshes": 2,
+    "shaders": [
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 5,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_start": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_start.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_start_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 35,
+    "particle_systems": 33,
+    "trails": 0,
+    "textures": 8,
+    "meshes": 0,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "rosmon_skill_03_start_02": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/rosmon_skill_03_start_02.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/rosmon_skill_03_start_02_stronghold.tscn",
+    "source_bundle": "battle/prefabs/effects/rosmon.ab",
+    "unit_scale": 220.0,
+    "nodes": 9,
+    "particle_systems": 7,
+    "trails": 0,
+    "textures": 7,
+    "meshes": 2,
+    "shaders": [
+      "additive",
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 0,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "token_rosmon_skill_03_buff": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/token_rosmon_skill_03_buff.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/token_rosmon_skill_03_buff_stronghold.tscn",
+    "source_bundle": "pkgrps/btl_pfb_fx_token_2.ab",
+    "unit_scale": 220.0,
+    "nodes": 6,
+    "particle_systems": 3,
+    "trails": 0,
+    "textures": 4,
+    "meshes": 1,
+    "shaders": [
+      "additive",
+      "alpha blend"
+    ],
+    "root": {
+      "_isLoop": 1,
+      "_holdByOwner": 1,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "token_rosmon_skill_03_range": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/token_rosmon_skill_03_range.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/token_rosmon_skill_03_range_stronghold.tscn",
+    "source_bundle": "pkgrps/btl_pfb_fx_token_2.ab",
+    "unit_scale": 220.0,
+    "nodes": 10,
+    "particle_systems": 4,
+    "trails": 0,
+    "textures": 8,
+    "meshes": 3,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 1,
+      "_maxLifetime": -1,
+      "_spawnLocation": 5,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
+  },
+  "token_rosmon_skill_03_start": {
+    "descriptor": "res://Rosmontisa/images/effects/stronghold/prefabs/token_rosmon_skill_03_start.json",
+    "scene": "res://Rosmontisa/scenes/Effects/stronghold/token_rosmon_skill_03_start_stronghold.tscn",
+    "source_bundle": "pkgrps/btl_pfb_fx_token_2.ab",
+    "unit_scale": 220.0,
+    "nodes": 16,
+    "particle_systems": 12,
+    "trails": 1,
+    "textures": 12,
+    "meshes": 1,
+    "shaders": [
+      "additive",
+      "alpha blend",
+      "disturb/dissolve"
+    ],
+    "root": {
+      "_isLoop": 0,
+      "_holdByOwner": 1,
+      "_maxLifetime": -1,
+      "_spawnLocation": 1,
+      "_rotationZ": null,
+      "_delayToPlay": 0,
+      "_delayToFinish": 0.5
+    }
   }
 }

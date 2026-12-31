@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://rcrmu1n1fryi"
+path="res://.godot/imported/token_10012_rosmon_shield.skel-097b5c83fcea9a367a82aa0e1a625d20.spskel"
+
+[deps]
+
+source_file="res://Rosmontisa/images/char/rosmon_shield_default/front/token_10012_rosmon_shield.skel"
+dest_files=["res://.godot/imported/token_10012_rosmon_shield.skel-097b5c83fcea9a367a82aa0e1a625d20.spskel"]
+
+[params]
+

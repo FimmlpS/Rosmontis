@@ -256,6 +256,7 @@
         ],
         "baked_cleared_slots": 4,
         "textures_unpremultiplied": [
+          "char_391_rosmon_epoque_17.png",
           "build_char_391_rosmon_epoque_17.png"
         ],
         "deform_keyframes_lost": 0,
@@ -273,6 +274,7 @@
         }
       },
       "warnings": [
+        "char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
         "build_char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
         "atlas page build_char_391_rosmon_epoque_17.png is 416x416 but the atlas declares 624x624; rescaled region coords by 0.666667"
       ],
@@ -280,6 +282,7 @@
         "ok": true,
         "errors": [],
         "warnings": [
+          "char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
           "build_char_391_rosmon_epoque_17.png: unpremultiplied alpha (removed dark fringes)",
           "atlas page build_char_391_rosmon_epoque_17.png is 416x416 but the atlas declares 624x624; rescaled region coords by 0.666667",
           "neither atlas is complete; build atlas misses 1 vs front 7 ; using build (missing: F_L_Hand2)"

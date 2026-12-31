@@ -9,5 +9,5 @@
     "ROSMONTISA-BACK.description": "移动到所在牌堆的最下方（手牌为最右侧）。",
 
     "ROSMONTISA-LEFT.title": "左侧（的牌）",
-    "ROSMONTISA-LEFT.description": "左手边的任意一张牌。"
+    "ROSMONTISA-LEFT.description": "左手边的任意一张牌。\n手牌中存在多张[gold]褪色的记忆[/gold]时，只有最靠右的生效。"
 }

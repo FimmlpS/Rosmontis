@@ -83,4 +83,47 @@ public static class CardOrder
             HandVisualSync.SyncNow(force: true);
         }
     }
+
+    /// <summary>交换两张牌在同一牌堆中的位置，其余牌相对顺序不变。</summary>
+    public static void SwapPositions(CardModel first, CardModel second)
+    {
+        CardPile? pile = first.Pile;
+        if (pile == null || !ReferenceEquals(pile, second.Pile))
+        {
+            return;
+        }
+        IReadOnlyList<CardModel> cards = pile.Cards;
+        int i = -1;
+        int j = -1;
+        for (int k = 0; k < cards.Count; k++)
+        {
+            if (ReferenceEquals(cards[k], first))
+            {
+                i = k;
+            }
+            else if (ReferenceEquals(cards[k], second))
+            {
+                j = k;
+            }
+        }
+        if (i < 0 || j < 0 || i == j)
+        {
+            return;
+        }
+        if (i > j)
+        {
+            (i, j) = (j, i);
+        }
+        CardModel left = cards[i];
+        CardModel right = cards[j];
+        pile.RemoveInternal(left, silent: true);
+        pile.RemoveInternal(right, silent: true);
+        pile.AddInternal(right, i, silent: true);
+        pile.AddInternal(left, j, silent: true);
+        pile.InvokeContentsChanged();
+        if (pile.Type == PileType.Hand)
+        {
+            HandVisualSync.SyncNow(force: true);
+        }
+    }
 }

@@ -38,10 +38,11 @@ public class VoidWhisper : AbstractRosmontisCard
             .ToList();
         if (candidates.Count > 0)
         {
-            CardModel? pick = Owner.RunState.Rng.CombatCardSelection.NextItem(candidates);
+            CardModel? pick = candidates[0];
             if (pick != null)
             {
-                await CardPileCmd.Add(pick, PileType.Hand);
+                await CardPileCmd.Add(pick, PileType.Draw, CardPilePosition.Top, null, true);
+                await CardPileCmd.Draw(choiceContext, Owner);
             }
         }
     }
