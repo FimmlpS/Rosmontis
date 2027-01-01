@@ -13,10 +13,6 @@ namespace Rosmontisa.Scripts.Cards.Skill;
 [Pool(typeof(RosmontisCardPool))]
 public class NewStory : AbstractRosmontisCard
 {
-    protected override HashSet<CardTag> CanonicalTags => [
-        CardTag.Defend
-    ];
-
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromKeyword(RosmontisKeywords.Front)
     ];

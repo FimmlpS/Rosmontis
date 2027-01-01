@@ -12,9 +12,6 @@
 
 	"COMMON-UNCOMMON":"",
 
-	"ROSMONTISA-DELUSION.title":"Delusion",
-	"ROSMONTISA-DELUSION.description":"Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeals {ExtraDamage:diff()} additional damage for each [gold]Ethereal[/gold] card in your hand.",
-
 	"ROSMONTISA-VOID_EMBRACE.title":"Void Embrace",
 	"ROSMONTISA-VOID_EMBRACE.description":"Gain {Block:diff()} [gold]Block[/gold].\nAdd [gold]Ethereal[/gold] to a card in your hand.\nGain {Touch:diff()} [gold]Touch[/gold] this turn.",
 	"ROSMONTISA-VOID_EMBRACE.selectionScreenPrompt":"Choose a card in your hand to add [gold]Ethereal[/gold] to.",
@@ -24,6 +21,9 @@
 
 	"ROSMONTISA-INCLUSION_EXCLUSION.title":"Inclusion-Exclusion Principle",
 	"ROSMONTISA-INCLUSION_EXCLUSION.description":"Apply {DiscretePower:diff()} [gold]Discrete[/gold].\nFor {InclusionExclusionPower:diff()} turn(s), each stack of [gold]Discrete[/gold] reduces the damage enemies deal to you by 1%.",
+
+	"ROSMONTISA-DELUSION.title":"Delusion",
+	"ROSMONTISA-DELUSION.description":"Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDeals {ExtraDamage:diff()} additional damage for each [gold]Ethereal[/gold] card in your hand.",
 
 	"UNCOMMON-RARE":"",
 

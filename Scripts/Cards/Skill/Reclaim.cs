@@ -14,10 +14,6 @@ namespace Rosmontisa.Scripts.Cards.Skill;
 [Pool(typeof(RosmontisCardPool))]
 public class Reclaim : AbstractRosmontisCard
 {
-    protected override HashSet<CardTag> CanonicalTags => [
-        CardTag.Defend
-    ];
-
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [
         HoverTipFactory.FromKeyword(RosmontisKeywords.Front)
     ];

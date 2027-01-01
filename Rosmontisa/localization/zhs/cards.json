@@ -6,7 +6,7 @@
 	"ROSMONTISA-DEFEND.description":"获得{Block:diff()}点[gold]格挡[/gold]。",
 
 	"ROSMONTISA-FULFILL.title":"履行",
-	"ROSMONTISA-FULFILL.description":"造成{Damage:diff()}点伤害。\n如果[gold]约定[/gold]在手牌中，再造成一次伤害。",
+	"ROSMONTISA-FULFILL.description":"造成{Damage:diff()}点伤害。\n如果[gold]约定[/gold]在手牌中，将其[gold]前置[/gold]并再造成一次伤害。",
 
 	"ROSMONTISA-DYING.title":"弥留",
 	"ROSMONTISA-DYING.description":"[gold]前置[/gold]{Select:diff()}张手牌并为其添加[gold]虚无[/gold]。",
@@ -28,9 +28,6 @@
 	"ROSMONTISA-THROW_STRIKE.title":"投掷打击",
 	"ROSMONTISA-THROW_STRIKE.description":"造成{Damage:diff()}点伤害。\n将一张[gold]余震[/gold]加入手牌。",
 
-	"ROSMONTISA-DELUSION.title":"虚妄",
-	"ROSMONTISA-DELUSION.description":"对所有敌人造成{CalculatedDamage:diff()}点伤害。\n你每有一张[gold]虚无[/gold]手牌，就额外造成{ExtraDamage:diff()}点伤害。",
-
 	"ROSMONTISA-VOID_EMBRACE.title":"虚无之拥",
 	"ROSMONTISA-VOID_EMBRACE.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n为一张手牌添加[gold]虚无[/gold]。\n在本回合获得{Touch:diff()}层[gold]触感[/gold]。",
 	"ROSMONTISA-VOID_EMBRACE.selectionScreenPrompt":"选择一张手牌添加[gold]虚无[/gold]。",
@@ -40,6 +37,13 @@
 
 	"ROSMONTISA-DENIAL.title":"拒止",
 	"ROSMONTISA-DENIAL.description":"给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n给予{DiscretePower:diff()}层[gold]离散[/gold]。",
+
+	"ROSMONTISA-SEARCH_RECORDS.title":"查询记录",
+	"ROSMONTISA-SEARCH_RECORDS.description":"获得{Block:diff()}点[gold]格挡[/gold]。\n从抽/弃牌堆中选择{Select:diff()}张[gold]初始牌[/gold]放入手牌。",
+	"ROSMONTISA-SEARCH_RECORDS.selectionScreenPrompt":"选择{Amount}张[gold]初始牌[/gold]放入手牌",
+
+	"ROSMONTISA-LONG_ECHO.title":"悠久回音",
+	"ROSMONTISA-LONG_ECHO.description":"下回合获得{Energy:energyIcons()}。\n打出后{energyPrefix:energyIcons(1)}获得量-1。",
 
 	"COMMON-UNCOMMON":"",
 
@@ -101,6 +105,9 @@
 
 	"ROSMONTISA-INCLUSION_EXCLUSION.title":"容斥原理",
 	"ROSMONTISA-INCLUSION_EXCLUSION.description":"给予{DiscretePower:diff()}层[gold]离散[/gold]。\n在{InclusionExclusionPower:diff()}回合内，每层[gold]离散[/gold]会降低敌人对你的1%攻击伤害。",
+
+	"ROSMONTISA-DELUSION.title":"虚妄",
+	"ROSMONTISA-DELUSION.description":"对所有敌人造成{CalculatedDamage:diff()}点伤害。\n你每有一张[gold]虚无[/gold]手牌，就额外造成{ExtraDamage:diff()}点伤害。",
 
 	"UNCOMMON-RARE":"",
 

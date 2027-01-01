@@ -2,6 +2,7 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
 using Rosmontisa.Scripts.Pools;
@@ -16,6 +17,10 @@ public class SelfDecoupling : AbstractRosmontisCard
         new PowerVar<DiscretePower>("DiscretePower", 1),
         new DamageVar(2, ValueProp.Move),
         new RepeatVar(3)
+    ];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [
+        HoverTipFactory.FromPower<DiscretePower>()
     ];
 
     public SelfDecoupling() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
